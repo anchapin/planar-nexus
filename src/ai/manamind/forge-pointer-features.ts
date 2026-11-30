@@ -184,7 +184,7 @@ function crc32(bytes: Uint8Array): number {
     crcTable = new Uint32Array(256);
     for (let n = 0; n < 256; n++) {
       let c = n;
-      for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 8;
+      for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
       crcTable[n] = c;
     }
   }
@@ -271,4 +271,192 @@ export function cardFeatures(
     Math.min(Number(card.blockcnt ?? 0), 5) / 5,
   );
   return feats;
+}
+
+/**
+ * Flatten a decision's optional opponent-history summary (manamind #44,
+ * schema v3), a line-for-line port of manamind `opp_history_features`.
+ *
+ * Reads the `OpponentHistorySummary` the tracker emits: `HISTORY_TURN_BUCKETS`
+ * turn buckets (oldest first), then the totals' observation count, the
+ * opponent mana pool and the live combat counts. Counts and mana scale by 10,
+ * hand size averages by 7 (the bucket's sum over its samples), samples by 16,
+ * observations by 200 and the graveyard by 20. A decision with no
+ * `opp_history` (every decision recorded before schema v3) flattens to all
+ * zeros, so old data trains unchanged.
+ */
+export function historyFeatures(d: ForgeDecision): number[] {
+  const hist = d.opp_history;
+  const feats: number[] = [];
+  const buckets = (hist?.buckets ?? []).slice(0, HISTORY_TURN_BUCKETS);
+  while (buckets.length < HISTORY_TURN_BUCKETS) buckets.push({} as never);
+  for (const bucket of buckets) {
+    const samples = Math.max(Number(bucket?.handSizeSamples ?? 0), 1);
+    feats.push(
+      Number(bucket?.landsPlayed ?? 0) / 10,
+      Number(bucket?.creaturesPlayed ?? 0) / 10,
+      Number(bucket?.otherPermanentsPlayed ?? 0) / 10,
+      Number(bucket?.creaturesToGraveyard ?? 0) / 10,
+      Number(bucket?.otherToGraveyard ?? 0) / 10,
+      Number(bucket?.handSizeSum ?? 0) / samples / 7,
+      Number(bucket?.handSizeSamples ?? 0) / 16,
+    );
+  }
+  feats.push(Number(hist?.totals?.observations ?? 0) / 200);
+  feats.push(
+    ...(["W", "U", "B", "R", "G", "C", "other"] as const).map(
+      (c) => Number(hist?.oppManaPool?.[c] ?? 0) / 10,
+    ),
+  );
+  feats.push(
+    Number(hist?.oppAttackersThisCombat ?? 0) / 10,
+    Number(hist?.oppBlockersThisCombat ?? 0) / 10,
+    Number(hist?.oppGraveyardSize ?? 0) / 20,
+  );
+  return feats;
+}
+
+/** Scalar game features (manamind `global_features`). Schema v4 inserts the
+ * deciding seat's unspent mana pool (six ints, capped at 20, scaled by 10)
+ * after the ten base scalars; decisions recorded before v4 lack the key, so
+ * they encode as zeros. */
+export function globalFeatures(
+  d: ForgeDecision,
+  schemaVersion: number,
+): number[] {
+  const life = d.life ?? [20, 20];
+  const lib = d.library ?? [0, 0];
+  const feats = [
+    life[0] / 20,
+    life[1] / 20,
+    Math.min(d.turn ?? 0, 40) / 20,
+    d.active ? 1 : 0,
+    (d.hand ?? []).length / 7,
+    (d.opp_hand_size ?? 0) / 7,
+    lib[0] / 60,
+    lib[1] / 60,
+    (d.graveyard ?? []).length / 20,
+    (d.opp_graveyard ?? []).length / 20,
+  ];
+  if (schemaVersion >= 4) {
+    const mana = [...(d.mana ?? [])].slice(0, 6);
+    while (mana.length < 6) mana.push(0);
+    for (const v of mana) feats.push(Math.min(Number(v), 20) / 10);
+  }
+  const phase = String(d.phase ?? "");
+  const known = (PHASES as readonly string[]).includes(phase);
+  for (const p of PHASES) feats.push(phase === p ? 1 : 0);
+  feats.push(known ? 0 : 1);
+  for (const t of DECISION_TYPES) feats.push(d.t === t ? 1 : 0);
+  return feats;
+}
+
+function f32(values: number[], dims: number[]): PackedInput {
+  return { type: "float32", data: Float32Array.from(values), dims };
+}
+
+function i64(values: number[], dims: number[]): PackedInput {
+  return {
+    type: "int64",
+    data: BigInt64Array.from(values.map((v) => BigInt(v))),
+    dims,
+  };
+}
+
+/** Features, name buckets, and mask; one zero row when empty. */
+function cards(
+  list: BridgeCard[],
+  schemaVersion: number,
+): [PackedInput, PackedInput, PackedInput] {
+  const width =
+    schemaVersion >= 5
+      ? CARD_FEATURES
+      : schemaVersion >= 4
+        ? CARD_FEATURES_V4
+        : CARD_FEATURES_V3;
+  if (list.length === 0) {
+    return [
+      f32(new Array(width).fill(0), [1, width]),
+      i64([0], [1]),
+      f32([0], [1]),
+    ];
+  }
+  return [
+    f32(
+      list.flatMap((c) => cardFeatures(c, schemaVersion)),
+      [list.length, width],
+    ),
+    i64(
+      list.map((c) => nameBucket(String(c.name ?? ""))),
+      [list.length],
+    ),
+    f32(new Array(list.length).fill(1), [list.length]),
+  ];
+}
+
+function names(list: string[]): [PackedInput, PackedInput] {
+  if (list.length === 0) return [i64([0], [1]), f32([0], [1])];
+  return [
+    i64(
+      list.map((n) => nameBucket(String(n))),
+      [list.length],
+    ),
+    f32(new Array(list.length).fill(1), [list.length]),
+  ];
+}
+
+/** Graph inputs for one decision (manamind `forge_pointer_onnx.pack`).
+ *
+ * The schema version defaults to 3 so every existing caller keeps packing
+ * the deployed champion's layout; pass 4 for feat1 checkpoints, 5 for the
+ * combat-assignment checkpoints.
+ */
+export function packDecision(
+  d: ForgeDecision,
+  schemaVersion = 3,
+): PackedInputs {
+  const out = {} as PackedInputs;
+  const zones: Array<["hand" | "bf" | "obf", BridgeCard[] | undefined]> = [
+    ["hand", d.hand],
+    ["bf", d.battlefield],
+    ["obf", d.opp_battlefield],
+  ];
+  for (const [zone, list] of zones) {
+    [out[`${zone}_x`], out[`${zone}_id`], out[`${zone}_m`]] = cards(
+      list ?? [],
+      schemaVersion,
+    );
+  }
+  [out.gy_id, out.gy_m] = names(d.graveyard ?? []);
+  [out.ogy_id, out.ogy_m] = names(d.opp_graveyard ?? []);
+  const glob = globalFeatures(d, schemaVersion);
+  out.glob = f32(glob, [glob.length]);
+  const hist = historyFeatures(d);
+  out.hist = f32(hist, [HISTORY_FEATURES]);
+
+  const options =
+    d.t === "priority" ? ((d.options ?? []) as PriorityOption[]) : [];
+  [out.pri_x, out.pri_id] = cards(
+    options.map((o) => o.card ?? {}),
+    schemaVersion,
+  );
+  const flags = options.flatMap((o) => [o.land ? 1 : 0, o.spell ? 1 : 0]);
+  out.pri_flags = f32(flags.length ? flags : [0, 0], [
+    Math.max(options.length, 1),
+    2,
+  ]);
+  const attackers = d.t === "attack" ? ((d.options ?? []) as BridgeCard[]) : [];
+  [out.att_x, out.att_id] = cards(attackers, schemaVersion);
+  const block = d.t === "block";
+  [out.blk_x, out.blk_id] = cards(
+    block ? (d.blockers ?? []) : [],
+    schemaVersion,
+  );
+  [out.batt_x, out.batt_id] = cards(
+    block ? (d.attackers ?? []) : [],
+    schemaVersion,
+  );
+  out.own_deck = i64([deckBucket(String(d.deck ?? ""))], [1]);
+  out.opp_deck = i64([deckBucket(String(d.opp_deck ?? ""))], [1]);
+  return out;
 }
