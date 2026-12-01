@@ -9,13 +9,18 @@
  * history pack unchanged, so the v2 cases still match input for input. The
  * v4 fixture is the schema v4 pack on the same history decision (feat1:
  * keywords, damage/counters per card, and the deciding seat's mana pool).
+ * The v5 fixture is the schema v5 pack on a minimal combat decision whose
+ * battlefield and option cards carry atk/blk/blockcnt; at schema 4 the
+ * same decision packs without the three slots.
  */
 import v2fixture from "./fixtures/forge_pointer_v2_pack.json";
 import v3fixture from "./fixtures/forge_pointer_v3_pack.json";
 import v4fixture from "./fixtures/forge_pointer_v4_pack.json";
+import v5fixture from "./fixtures/forge_pointer_v5_pack.json";
 import {
   CARD_FEATURES,
   CARD_FEATURES_V3,
+  CARD_FEATURES_V4,
   deckBucket,
   FORGE_POINTER_INPUTS,
   FORGE_POINTER_SCHEMA_VERSION,
@@ -58,7 +63,7 @@ function expectParity(
 
 describe("forge pointer features", () => {
   it("uses manamind's schema version and input order", () => {
-    expect(v4fixture.schema_version).toBe(FORGE_POINTER_SCHEMA_VERSION);
+    expect(v5fixture.schema_version).toBe(FORGE_POINTER_SCHEMA_VERSION);
     expect(v4fixture.input_names).toEqual([...FORGE_POINTER_INPUTS]);
     expect(v3fixture.schema_version).toBe(3);
     expect(v3fixture.input_names).toEqual([...FORGE_POINTER_INPUTS]);
@@ -98,6 +103,40 @@ describe("forge pointer features", () => {
     expectParity(packed, c.inputs, FORGE_POINTER_INPUTS);
   });
 
+  it.each(v5fixture.cases.map((c) => [c.name, c] as const))(
+    "packs the v5 %s case exactly like manamind",
+    (_name, c) => {
+      const packed = packDecision(c.decision as unknown as ForgeDecision, 5);
+      expectParity(packed, c.inputs, FORGE_POINTER_INPUTS);
+    },
+  );
+
+  it("encodes v5 combat assignments on the combat case's cards", () => {
+    const combat = v5fixture.cases.find((c) => c.name === "combat");
+    expect(combat).toBeDefined();
+    const packed = packDecision(
+      combat!.decision as unknown as ForgeDecision,
+      5,
+    );
+    // Card 0 is an attacker, card 1 blocks two attackers (2/5 scaled), and
+    // the priority option card blocks one (1/5 scaled); schema v4 packs the
+    // same decision with the three slots absent.
+    const bf = Array.from(packed.bf_x.data, Number);
+    expect(bf.slice(41, 44)).toEqual([1, 0, 0]);
+    expect(bf.slice(85, 88)[0]).toBe(0);
+    expect(bf.slice(85, 88)[1]).toBe(1);
+    expect(bf.slice(85, 88)[2]).toBeCloseTo(0.4, 6);
+    const pri = Array.from(packed.pri_x.data, Number);
+    expect(pri.slice(41, 44)[0]).toBe(0);
+    expect(pri.slice(41, 44)[1]).toBe(1);
+    expect(pri.slice(41, 44)[2]).toBeCloseTo(0.2, 6);
+    const legacy = packDecision(
+      combat!.decision as unknown as ForgeDecision,
+      4,
+    );
+    expect(legacy.bf_x.dims).toEqual([2, CARD_FEATURES_V4]);
+  });
+
   it("flattens a missing history to zeros at the v3 width", () => {
     const packed = packDecision({ t: "priority", options: [] });
     expect(packed.hist.dims).toEqual([HISTORY_FEATURES]);
@@ -133,7 +172,7 @@ describe("forge pointer features", () => {
       t: "priority",
       options: [],
     } as ForgeDecision;
-    const packed = packDecision(view, 4);
+    const packed = packDecision(view, 5);
     expect(packed.hand_x.dims).toEqual([7, CARD_FEATURES]);
     expect(packed.glob.dims).toEqual([GLOBAL_FEATURES]);
     const packedV3 = packDecision(view, 3);

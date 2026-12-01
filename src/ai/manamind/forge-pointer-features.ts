@@ -6,16 +6,19 @@
  * A line-for-line port of `card_features`, `global_features`, and
  * `name_bucket` in manamind `src/manamind/models/forge_pointer.py`, and of
  * `pack` in `src/manamind/models/forge_pointer_onnx.py`. The parity fixtures
- * (`__tests__/fixtures/forge_pointer_v3_pack.json` and `..._v4_pack.json`)
+ * (`__tests__/fixtures/forge_pointer_v3_pack.json`, `..._v4_pack.json` and
+ * `..._v5_pack.json`)
  * are that `pack` run on manamind's own test decisions (manamind #44 adds
  * the `hist` input; feat1 schema v4 adds keywords, damage and counters per
- * card and the deciding seat's unspent mana pool).
+ * card and the deciding seat's unspent mana pool; schema v5 adds per-card
+ * combat assignments).
  */
 import type { OpponentHistorySummary } from "@/ai/simulation/player-history";
 import type { PlayerView, ViewCard } from "@/ai/simulation/player-view";
 
-/** Current encoder schema (feat1: keywords, damage/counters, mana pool). */
-export const FORGE_POINTER_SCHEMA_VERSION = 4;
+/** Current encoder schema (v4 keywords/damage/counters plus v5 combat
+ * assignments). */
+export const FORGE_POINTER_SCHEMA_VERSION = 5;
 export const NAME_BUCKETS = 4096;
 export const DECK_BUCKETS = 256;
 export const TYPE_WORDS = [
@@ -69,9 +72,11 @@ export const KEYWORDS = [
 ] as const;
 /** Per-card width at schema v3 (before feat1's keyword and counter slots). */
 export const CARD_FEATURES_V3 = TYPE_WORDS.length + 5 + PIPS.length + 1;
-/** Per-card width at the current schema: v3 plus 15 keyword flags and the
- * damage, +1/+1 and -1/-1 counter slots. */
-export const CARD_FEATURES = CARD_FEATURES_V3 + KEYWORDS.length + 3;
+/** Per-card width at schema v4 (feat1: keyword, damage and counter slots). */
+export const CARD_FEATURES_V4 = CARD_FEATURES_V3 + KEYWORDS.length + 3;
+/** Per-card width at the current schema: v4 plus the combat-assignment
+ * slots (attacking, blocking, blocker count). */
+export const CARD_FEATURES = CARD_FEATURES_V4 + 3;
 /** Global width at schema v3. */
 export const GLOBAL_FEATURES_V3 =
   10 + PHASES.length + 1 + DECISION_TYPES.length;
@@ -123,6 +128,12 @@ export type BridgeCard = Partial<ViewCard> & {
   p1p1?: number;
   /** -1/-1 counter count, schema v4. */
   m1m1?: number;
+  /** Whether the card is attacking this combat, schema v5. */
+  atk?: boolean;
+  /** Whether the card is blocking this combat, schema v5. */
+  blk?: boolean;
+  /** How many attackers the card is blocking, schema v5. */
+  blockcnt?: number;
 };
 
 /** A priority option: the card plus whether it is a land play or a spell. */
@@ -204,8 +215,10 @@ const COST_SYMBOL = /\{([^}]*)\}/g;
 /** Numeric features for one card dict (manamind `card_features`).
  *
  * Schema v3 is the pre-feat1 layout; v4 appends the 15 keyword flags and
- * the damage / +1/+1 / -1/-1 counter slots. Cards recorded before v4 lack
- * the keys, so they encode as zeros and train unchanged.
+ * the damage / +1/+1 / -1/-1 counter slots; v5 appends the combat-assignment
+ * slots (attacking, blocking, blocker count, saturating at 5). Cards
+ * recorded before a schema lack that schema's keys, so they encode as zeros
+ * and train unchanged.
  */
 export function cardFeatures(
   card: BridgeCard,
@@ -250,6 +263,12 @@ export function cardFeatures(
     Math.min(Number(card.dmg ?? 0), 10) / 10,
     Math.min(Number(card.p1p1 ?? 0), 5) / 5,
     Math.min(Number(card.m1m1 ?? 0), 5) / 5,
+  );
+  if (schemaVersion < 5) return feats;
+  feats.push(
+    card.atk ? 1 : 0,
+    card.blk ? 1 : 0,
+    Math.min(Number(card.blockcnt ?? 0), 5) / 5,
   );
   return feats;
 }
@@ -349,7 +368,12 @@ function cards(
   list: BridgeCard[],
   schemaVersion: number,
 ): [PackedInput, PackedInput, PackedInput] {
-  const width = schemaVersion >= 4 ? CARD_FEATURES : CARD_FEATURES_V3;
+  const width =
+    schemaVersion >= 5
+      ? CARD_FEATURES
+      : schemaVersion >= 4
+        ? CARD_FEATURES_V4
+        : CARD_FEATURES_V3;
   if (list.length === 0) {
     return [
       f32(new Array(width).fill(0), [1, width]),
@@ -384,7 +408,8 @@ function names(list: string[]): [PackedInput, PackedInput] {
 /** Graph inputs for one decision (manamind `forge_pointer_onnx.pack`).
  *
  * The schema version defaults to 3 so every existing caller keeps packing
- * the deployed champion's layout; pass 4 for feat1 checkpoints.
+ * the deployed champion's layout; pass 4 for feat1 checkpoints, 5 for the
+ * combat-assignment checkpoints.
  */
 export function packDecision(
   d: ForgeDecision,

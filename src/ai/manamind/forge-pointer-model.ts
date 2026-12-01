@@ -116,7 +116,8 @@ export function unpackOutputs(
 /** Wrap a loaded ORT session around `forge_pointer.onnx` bytes.
  *
  * `opts.schemaVersion` picks the packing layout the checkpoint was trained
- * with: 3 (the deployed champion, the default) or 4 (feat1).
+ * with: 3 (the deployed champion, the default), 4 (feat1) or 5 (combat
+ * assignments).
  */
 export async function createForgePointerModel(
   ort: ForgeOrtLike,
