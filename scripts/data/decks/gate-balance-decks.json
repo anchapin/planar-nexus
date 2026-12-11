@@ -1,20 +1,22 @@
 {
-  "note": "Gate-balance deck pair (manamind #96, built 2026-12-10): tuning of mono-red-aggro vs mono-green-ramp (stock screen 0.415/0.6175 pooled 800g, seeds 1+1000) toward seat balance for the gate. red-aggro-gate: -3 Soulstone Sanctuary -> +3 Mountain (fixes double-R costs and aggro speed), -1 Generous Plunderer -1 Sunspine Lynx -> +2 Channeled Dragonfire (cheap interaction vs fatties). green-ramp-gate: -4 Rabid Bite -> +4 Forest (cuts free trades; land/creature count unchanged). Cards copied verbatim from track2-candidate-decks.json.",
+  "note": "v6 (2026-12-11): pool WIDENED beyond track2-candidate, MTG Goldfish-informed. Red goldfish-shape package (current Standard Mono-Red Aggro on mtggoldfish runs Hired Claw 4, Sunspine Lynx ~4, Nova Hellkite ~4, Samut ~2, Burst Lightning 4): -2 Channeled Dragonfire -2 Magda -2 Magmatic Hellkite -2 Sarkhan -2 Shock -> +4 Fanatical Firebrand (1-drop haste) +3 Samut (creatures you control have haste) +3 Lightning Strike (3 dmg) +Lynx to 3 (5/4 body + gain-life lockout). Green mild trim: -1 Elfsworn Giant (token factory) -2 Oracle's Restoration -2 Pelakka (lifegain) -2 Apothecary Stomper (lifegain/value) -> +2 Coliseum Behemoth (7/7 trample, no lifegain) +2 Primordial Pachyderm (4/4 reach trample) +2 Sazh's Chocobo +1 Eumidian Terrabotanist. Lands unchanged 23/26 (v3 lesson: no Forest filler).",
   "decks": {
     "red-aggro-gate": {
       "source": "tuned from mono-red-aggro (track2-candidate-decks.json), 2026-12-10",
       "main": {
         "Burst Lightning": 4,
-        "Channeled Dragonfire": 4,
         "Hired Claw": 4,
-        "Magda, the Hoardmaster": 4,
-        "Magmatic Hellkite": 4,
+        "Magda, the Hoardmaster": 2,
+        "Magmatic Hellkite": 2,
         "Mountain": 23,
         "Nova Hellkite": 4,
-        "Sarkhan, Dragon Ascendant": 4,
-        "Shock": 4,
+        "Sarkhan, Dragon Ascendant": 2,
+        "Shock": 2,
         "Smaug the Magnificent": 4,
-        "Sunspine Lynx": 1
+        "Sunspine Lynx": 3,
+        "Fanatical Firebrand": 4,
+        "Samut, Hazoret's Champion": 3,
+        "Lightning Strike": 3
       }
     },
     "green-ramp-gate": {
@@ -22,24 +24,30 @@
       "main": {
         "Llanowar Elves": 4,
         "Druid of the Cowl": 4,
-        "Thrashing Brontodon": 4,
-        "Regal Imperiosaur": 4,
+        "Elfsworn Giant": 3,
+        "Forest": 26,
+        "Pelakka Wurm": 2,
         "Rampaging Baloths": 4,
-        "Elfsworn Giant": 4,
-        "Apothecary Stomper": 4,
-        "Pelakka Wurm": 4,
-        "Oracle's Restoration": 2,
-        "Forest": 26
+        "Regal Imperiosaur": 4,
+        "Thrashing Brontodon": 4,
+        "Apothecary Stomper": 2,
+        "Coliseum Behemoth": 2,
+        "Primordial Pachyderm": 2,
+        "Sazh's Chocobo": 2,
+        "Eumidian Terrabotanist": 1
       }
     }
   },
   "cards": {
     "Apothecary Stomper": {
+      "id": "680b7b0c-0e1b-46ce-9917-9fc6e05aa148",
       "name": "Apothecary Stomper",
       "mana_cost": "{4}{G}{G}",
       "cmc": 6.0,
       "type_line": "Creature — Elephant",
       "oracle_text": "Vigilance (Attacking doesn't cause this creature to tap.)\nWhen this creature enters, choose one —\n• Put two +1/+1 counters on target creature you control.\n• You gain 4 life.",
+      "power": "4",
+      "toughness": "4",
       "colors": [
         "G"
       ],
@@ -50,19 +58,41 @@
         "Vigilance"
       ],
       "layout": "normal",
-      "power": "4",
-      "toughness": "4",
       "legalities": {
-        "standard": "legal"
-      },
-      "id": "680b7b0c-0e1b-46ce-9917-9fc6e05aa148"
+        "standard": "legal",
+        "future": "legal",
+        "historic": "legal",
+        "timeless": "legal",
+        "gladiator": "legal",
+        "pioneer": "legal",
+        "modern": "legal",
+        "legacy": "legal",
+        "pauper": "legal",
+        "vintage": "legal",
+        "penny": "not_legal",
+        "commander": "legal",
+        "oathbreaker": "legal",
+        "standardbrawl": "legal",
+        "brawl": "legal",
+        "competitivebrawl": "legal",
+        "alchemy": "legal",
+        "paupercommander": "legal",
+        "duel": "legal",
+        "oldschool": "not_legal",
+        "premodern": "not_legal",
+        "predh": "not_legal",
+        "tlr": "not_legal"
+      }
     },
     "Burst Lightning": {
+      "id": "aec5d380-d354-4750-931a-6c91853e2edc",
       "name": "Burst Lightning",
       "mana_cost": "{R}",
       "cmc": 1.0,
       "type_line": "Instant",
       "oracle_text": "Kicker {4} (You may pay an additional {4} as you cast this spell.)\nBurst Lightning deals 2 damage to any target. If this spell was kicked, it deals 4 damage instead.",
+      "power": null,
+      "toughness": null,
       "colors": [
         "R"
       ],
@@ -74,37 +104,85 @@
       ],
       "layout": "normal",
       "legalities": {
-        "standard": "legal"
-      },
-      "id": "aec5d380-d354-4750-931a-6c91853e2edc"
+        "standard": "legal",
+        "future": "legal",
+        "historic": "legal",
+        "timeless": "legal",
+        "gladiator": "legal",
+        "pioneer": "legal",
+        "modern": "legal",
+        "legacy": "legal",
+        "pauper": "legal",
+        "vintage": "legal",
+        "penny": "legal",
+        "commander": "legal",
+        "oathbreaker": "legal",
+        "standardbrawl": "legal",
+        "brawl": "legal",
+        "competitivebrawl": "legal",
+        "alchemy": "legal",
+        "paupercommander": "legal",
+        "duel": "legal",
+        "oldschool": "not_legal",
+        "premodern": "not_legal",
+        "predh": "legal",
+        "tlr": "legal"
+      }
     },
-    "Channeled Dragonfire": {
-      "name": "Channeled Dragonfire",
-      "mana_cost": "{R}",
-      "cmc": 1.0,
-      "type_line": "Sorcery",
-      "oracle_text": "Channeled Dragonfire deals 2 damage to any target.\nHarmonize {5}{R}{R} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by {X}, where X is its power. Then exile this spell.)",
+    "Coliseum Behemoth": {
+      "id": "900206f1-7dd6-4db9-a430-73e560fd196b",
+      "name": "Coliseum Behemoth",
+      "mana_cost": "{5}{G}{G}",
+      "cmc": 7.0,
+      "type_line": "Creature — Beast",
+      "oracle_text": "Trample\nWhen this creature enters, choose one —\n• Destroy target artifact or enchantment.\n• Draw a card.",
+      "power": "7",
+      "toughness": "7",
       "colors": [
-        "R"
+        "G"
       ],
       "color_identity": [
-        "R"
+        "G"
       ],
       "keywords": [
-        "Harmonize"
+        "Trample"
       ],
       "layout": "normal",
       "legalities": {
-        "standard": "legal"
-      },
-      "id": "24204881-690c-4043-8771-20cb93385072"
+        "standard": "legal",
+        "future": "legal",
+        "historic": "legal",
+        "timeless": "legal",
+        "gladiator": "legal",
+        "pioneer": "legal",
+        "modern": "legal",
+        "legacy": "legal",
+        "pauper": "not_legal",
+        "vintage": "legal",
+        "penny": "not_legal",
+        "commander": "legal",
+        "oathbreaker": "legal",
+        "standardbrawl": "legal",
+        "brawl": "legal",
+        "competitivebrawl": "legal",
+        "alchemy": "legal",
+        "paupercommander": "not_legal",
+        "duel": "legal",
+        "oldschool": "not_legal",
+        "premodern": "not_legal",
+        "predh": "not_legal",
+        "tlr": "not_legal"
+      }
     },
     "Druid of the Cowl": {
+      "id": "db2d0ee9-865c-4fc9-8cb6-540c597e1bf4",
       "name": "Druid of the Cowl",
       "mana_cost": "{1}{G}",
       "cmc": 2.0,
       "type_line": "Creature — Elf Druid",
       "oracle_text": "{T}: Add {G}.",
+      "power": "1",
+      "toughness": "3",
       "colors": [
         "G"
       ],
@@ -113,19 +191,41 @@
       ],
       "keywords": [],
       "layout": "normal",
-      "power": "1",
-      "toughness": "3",
       "legalities": {
-        "standard": "legal"
-      },
-      "id": "db2d0ee9-865c-4fc9-8cb6-540c597e1bf4"
+        "standard": "legal",
+        "future": "legal",
+        "historic": "legal",
+        "timeless": "legal",
+        "gladiator": "legal",
+        "pioneer": "legal",
+        "modern": "legal",
+        "legacy": "legal",
+        "pauper": "legal",
+        "vintage": "legal",
+        "penny": "legal",
+        "commander": "legal",
+        "oathbreaker": "legal",
+        "standardbrawl": "legal",
+        "brawl": "legal",
+        "competitivebrawl": "legal",
+        "alchemy": "legal",
+        "paupercommander": "legal",
+        "duel": "legal",
+        "oldschool": "not_legal",
+        "premodern": "not_legal",
+        "predh": "not_legal",
+        "tlr": "legal"
+      }
     },
     "Elfsworn Giant": {
+      "id": "5128a5be-ffa6-4998-8488-872d80b24cb2",
       "name": "Elfsworn Giant",
       "mana_cost": "{3}{G}{G}",
       "cmc": 5.0,
       "type_line": "Creature — Giant",
       "oracle_text": "Reach (This creature can block creatures with flying.)\nLandfall — Whenever a land you control enters, create a 1/1 green Elf Warrior creature token.",
+      "power": "5",
+      "toughness": "3",
       "colors": [
         "G"
       ],
@@ -137,36 +237,86 @@
         "Landfall"
       ],
       "layout": "normal",
-      "power": "5",
-      "toughness": "3",
       "legalities": {
-        "standard": "legal"
-      },
-      "id": "5128a5be-ffa6-4998-8488-872d80b24cb2"
+        "standard": "legal",
+        "future": "legal",
+        "historic": "legal",
+        "timeless": "legal",
+        "gladiator": "legal",
+        "pioneer": "legal",
+        "modern": "legal",
+        "legacy": "legal",
+        "pauper": "legal",
+        "vintage": "legal",
+        "penny": "not_legal",
+        "commander": "legal",
+        "oathbreaker": "legal",
+        "standardbrawl": "legal",
+        "brawl": "legal",
+        "competitivebrawl": "legal",
+        "alchemy": "legal",
+        "paupercommander": "legal",
+        "duel": "legal",
+        "oldschool": "not_legal",
+        "premodern": "not_legal",
+        "predh": "not_legal",
+        "tlr": "not_legal"
+      }
     },
-    "Forest": {
-      "name": "Forest",
-      "mana_cost": "",
-      "cmc": 0.0,
-      "type_line": "Basic Land — Forest",
-      "oracle_text": "({T}: Add {G}.)",
-      "colors": [],
+    "Eumidian Terrabotanist": {
+      "id": "64fb2981-86ed-478a-89cd-c6bb078a5bc7",
+      "name": "Eumidian Terrabotanist",
+      "mana_cost": "{1}{G}",
+      "cmc": 2.0,
+      "type_line": "Creature — Insect Druid",
+      "oracle_text": "Landfall — Whenever a land you control enters, you gain 1 life.",
+      "power": "2",
+      "toughness": "3",
+      "colors": [
+        "G"
+      ],
       "color_identity": [
         "G"
       ],
-      "keywords": [],
+      "keywords": [
+        "Landfall"
+      ],
       "layout": "normal",
       "legalities": {
-        "standard": "legal"
-      },
-      "id": "2e781bfd-f8cb-4d20-b977-4359f3a21311"
+        "standard": "legal",
+        "future": "legal",
+        "historic": "legal",
+        "timeless": "legal",
+        "gladiator": "legal",
+        "pioneer": "legal",
+        "modern": "legal",
+        "legacy": "legal",
+        "pauper": "not_legal",
+        "vintage": "legal",
+        "penny": "not_legal",
+        "commander": "legal",
+        "oathbreaker": "legal",
+        "standardbrawl": "legal",
+        "brawl": "legal",
+        "competitivebrawl": "legal",
+        "alchemy": "legal",
+        "paupercommander": "not_legal",
+        "duel": "legal",
+        "oldschool": "not_legal",
+        "premodern": "not_legal",
+        "predh": "not_legal",
+        "tlr": "legal"
+      }
     },
-    "Generous Plunderer": {
-      "name": "Generous Plunderer",
-      "mana_cost": "{1}{R}",
-      "cmc": 2.0,
-      "type_line": "Creature — Human Rogue",
-      "oracle_text": "Menace\nAt the beginning of your upkeep, you may create a Treasure token. When you do, target opponent creates a tapped Treasure token.\nWhenever this creature attacks, it deals damage to defending player equal to the number of artifacts they control.",
+    "Fanatical Firebrand": {
+      "id": "d1296316-7781-4e98-95e6-7020648be6a5",
+      "name": "Fanatical Firebrand",
+      "mana_cost": "{R}",
+      "cmc": 1.0,
+      "type_line": "Creature — Goblin Pirate",
+      "oracle_text": "Haste (This creature can attack and {T} as soon as it comes under your control.)\n{T}, Sacrifice this creature: It deals 1 damage to any target.",
+      "power": "1",
+      "toughness": "1",
       "colors": [
         "R"
       ],
@@ -174,23 +324,44 @@
         "R"
       ],
       "keywords": [
-        "Treasure",
-        "Menace"
+        "Haste"
       ],
       "layout": "normal",
-      "power": "2",
-      "toughness": "2",
       "legalities": {
-        "standard": "legal"
-      },
-      "id": "4c6cf93a-d073-48ac-88db-c46bf3e10beb"
+        "standard": "legal",
+        "future": "legal",
+        "historic": "legal",
+        "timeless": "legal",
+        "gladiator": "legal",
+        "pioneer": "legal",
+        "modern": "legal",
+        "legacy": "legal",
+        "pauper": "legal",
+        "vintage": "legal",
+        "penny": "legal",
+        "commander": "legal",
+        "oathbreaker": "legal",
+        "standardbrawl": "legal",
+        "brawl": "legal",
+        "competitivebrawl": "legal",
+        "alchemy": "legal",
+        "paupercommander": "legal",
+        "duel": "legal",
+        "oldschool": "not_legal",
+        "premodern": "not_legal",
+        "predh": "not_legal",
+        "tlr": "legal"
+      }
     },
     "Hired Claw": {
+      "id": "1ae41080-0d67-4719-adb2-49bf2a268b6c",
       "name": "Hired Claw",
       "mana_cost": "{R}",
       "cmc": 1.0,
       "type_line": "Creature — Lizard Mercenary",
       "oracle_text": "Whenever you attack with one or more Lizards, this creature deals 1 damage to target opponent.\n{1}{R}: Put a +1/+1 counter on this creature. Activate only if an opponent lost life this turn and only once each turn.",
+      "power": "1",
+      "toughness": "2",
       "colors": [
         "R"
       ],
@@ -199,19 +370,84 @@
       ],
       "keywords": [],
       "layout": "normal",
-      "power": "1",
-      "toughness": "2",
       "legalities": {
-        "standard": "legal"
-      },
-      "id": "1ae41080-0d67-4719-adb2-49bf2a268b6c"
+        "standard": "legal",
+        "future": "not_legal",
+        "historic": "legal",
+        "timeless": "legal",
+        "gladiator": "legal",
+        "pioneer": "legal",
+        "modern": "legal",
+        "legacy": "legal",
+        "pauper": "not_legal",
+        "vintage": "legal",
+        "penny": "legal",
+        "commander": "legal",
+        "oathbreaker": "legal",
+        "standardbrawl": "legal",
+        "brawl": "legal",
+        "competitivebrawl": "legal",
+        "alchemy": "legal",
+        "paupercommander": "not_legal",
+        "duel": "legal",
+        "oldschool": "not_legal",
+        "premodern": "not_legal",
+        "predh": "not_legal",
+        "tlr": "legal"
+      }
+    },
+    "Lightning Strike": {
+      "id": "88b13bc0-da54-4c3b-917c-7c8345a329f5",
+      "name": "Lightning Strike",
+      "mana_cost": "{1}{R}",
+      "cmc": 2.0,
+      "type_line": "Instant",
+      "oracle_text": "Lightning Strike deals 3 damage to any target.",
+      "power": null,
+      "toughness": null,
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [],
+      "layout": "normal",
+      "legalities": {
+        "standard": "legal",
+        "future": "legal",
+        "historic": "legal",
+        "timeless": "legal",
+        "gladiator": "legal",
+        "pioneer": "legal",
+        "modern": "legal",
+        "legacy": "legal",
+        "pauper": "legal",
+        "vintage": "legal",
+        "penny": "legal",
+        "commander": "legal",
+        "oathbreaker": "legal",
+        "standardbrawl": "legal",
+        "brawl": "legal",
+        "competitivebrawl": "legal",
+        "alchemy": "legal",
+        "paupercommander": "legal",
+        "duel": "legal",
+        "oldschool": "not_legal",
+        "premodern": "not_legal",
+        "predh": "not_legal",
+        "tlr": "legal"
+      }
     },
     "Llanowar Elves": {
+      "id": "6a0b230b-d391-4998-a3f7-7b158a0ec2cd",
       "name": "Llanowar Elves",
       "mana_cost": "{G}",
       "cmc": 1.0,
       "type_line": "Creature — Elf Druid",
       "oracle_text": "{T}: Add {G}.",
+      "power": "1",
+      "toughness": "1",
       "colors": [
         "G"
       ],
@@ -220,19 +456,41 @@
       ],
       "keywords": [],
       "layout": "normal",
-      "power": "1",
-      "toughness": "1",
       "legalities": {
-        "standard": "legal"
-      },
-      "id": "6a0b230b-d391-4998-a3f7-7b158a0ec2cd"
+        "standard": "legal",
+        "future": "legal",
+        "historic": "legal",
+        "timeless": "legal",
+        "gladiator": "legal",
+        "pioneer": "legal",
+        "modern": "legal",
+        "legacy": "legal",
+        "pauper": "legal",
+        "vintage": "legal",
+        "penny": "not_legal",
+        "commander": "legal",
+        "oathbreaker": "legal",
+        "standardbrawl": "legal",
+        "brawl": "legal",
+        "competitivebrawl": "legal",
+        "alchemy": "legal",
+        "paupercommander": "legal",
+        "duel": "legal",
+        "oldschool": "not_legal",
+        "premodern": "legal",
+        "predh": "legal",
+        "tlr": "legal"
+      }
     },
     "Magda, the Hoardmaster": {
+      "id": "4443d112-209b-49ec-bc40-3a11dcdb092e",
       "name": "Magda, the Hoardmaster",
       "mana_cost": "{1}{R}",
       "cmc": 2.0,
       "type_line": "Legendary Creature — Dwarf Berserker",
       "oracle_text": "Whenever you commit a crime, create a tapped Treasure token. This ability triggers only once each turn. (Targeting opponents, anything they control, and/or cards in their graveyards is a crime.)\nSacrifice three Treasures: Create a 4/4 red Scorpion Dragon creature token with flying and haste. Activate only as a sorcery.",
+      "power": "2",
+      "toughness": "2",
       "colors": [
         "R"
       ],
@@ -243,19 +501,41 @@
         "Treasure"
       ],
       "layout": "normal",
-      "power": "2",
-      "toughness": "2",
       "legalities": {
-        "standard": "legal"
-      },
-      "id": "4443d112-209b-49ec-bc40-3a11dcdb092e"
+        "standard": "legal",
+        "future": "not_legal",
+        "historic": "legal",
+        "timeless": "legal",
+        "gladiator": "legal",
+        "pioneer": "legal",
+        "modern": "legal",
+        "legacy": "legal",
+        "pauper": "not_legal",
+        "vintage": "legal",
+        "penny": "legal",
+        "commander": "legal",
+        "oathbreaker": "legal",
+        "standardbrawl": "legal",
+        "brawl": "legal",
+        "competitivebrawl": "legal",
+        "alchemy": "not_legal",
+        "paupercommander": "not_legal",
+        "duel": "legal",
+        "oldschool": "not_legal",
+        "premodern": "not_legal",
+        "predh": "not_legal",
+        "tlr": "legal"
+      }
     },
     "Magmatic Hellkite": {
+      "id": "b3b3aec8-d931-4c7f-86b5-1e7dfb717b59",
       "name": "Magmatic Hellkite",
       "mana_cost": "{2}{R}{R}",
       "cmc": 4.0,
       "type_line": "Creature — Dragon",
       "oracle_text": "Flying\nWhen this creature enters, destroy target nonbasic land an opponent controls. Its controller searches their library for a basic land card, puts it onto the battlefield tapped with a stun counter on it, then shuffles. (If a permanent with a stun counter would become untapped, remove one from it instead.)",
+      "power": "4",
+      "toughness": "5",
       "colors": [
         "R"
       ],
@@ -266,39 +546,41 @@
         "Flying"
       ],
       "layout": "normal",
-      "power": "4",
-      "toughness": "5",
       "legalities": {
-        "standard": "legal"
-      },
-      "id": "b3b3aec8-d931-4c7f-86b5-1e7dfb717b59"
-    },
-    "Mountain": {
-      "name": "Mountain",
-      "mana_cost": "",
-      "cmc": 0.0,
-      "type_line": "Basic Land — Mountain",
-      "oracle_text": "({T}: Add {R}.)",
-      "colors": [],
-      "color_identity": [
-        "R"
-      ],
-      "keywords": [],
-      "layout": "normal",
-      "produced_mana": [
-        "R"
-      ],
-      "legalities": {
-        "standard": "legal"
-      },
-      "id": "2a844b96-6616-4c39-8f4f-5d14a3b2bd55"
+        "standard": "legal",
+        "future": "legal",
+        "historic": "legal",
+        "timeless": "legal",
+        "gladiator": "legal",
+        "pioneer": "legal",
+        "modern": "legal",
+        "legacy": "legal",
+        "pauper": "not_legal",
+        "vintage": "legal",
+        "penny": "legal",
+        "commander": "legal",
+        "oathbreaker": "legal",
+        "standardbrawl": "legal",
+        "brawl": "legal",
+        "competitivebrawl": "legal",
+        "alchemy": "legal",
+        "paupercommander": "not_legal",
+        "duel": "legal",
+        "oldschool": "not_legal",
+        "premodern": "not_legal",
+        "predh": "not_legal",
+        "tlr": "not_legal"
+      }
     },
     "Nova Hellkite": {
+      "id": "424af0d0-398c-4d78-9ad5-2171bf1bcbd1",
       "name": "Nova Hellkite",
       "mana_cost": "{3}{R}{R}",
       "cmc": 5.0,
       "type_line": "Creature — Dragon",
       "oracle_text": "Flying, haste\nWhen this creature enters, it deals 1 damage to target creature an opponent controls.\nWarp {2}{R} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+      "power": "4",
+      "toughness": "5",
       "colors": [
         "R"
       ],
@@ -311,38 +593,41 @@
         "Warp"
       ],
       "layout": "normal",
-      "power": "4",
-      "toughness": "5",
       "legalities": {
-        "standard": "legal"
-      },
-      "id": "424af0d0-398c-4d78-9ad5-2171bf1bcbd1"
-    },
-    "Oracle's Restoration": {
-      "name": "Oracle's Restoration",
-      "mana_cost": "{G}",
-      "cmc": 1.0,
-      "type_line": "Sorcery",
-      "oracle_text": "Target creature you control gets +1/+1 until end of turn. You draw a card and gain 1 life.",
-      "colors": [
-        "G"
-      ],
-      "color_identity": [
-        "G"
-      ],
-      "keywords": [],
-      "layout": "normal",
-      "legalities": {
-        "standard": "legal"
-      },
-      "id": "0863a19d-4511-4a78-98dd-d194afd1c39b"
+        "standard": "legal",
+        "future": "legal",
+        "historic": "legal",
+        "timeless": "legal",
+        "gladiator": "legal",
+        "pioneer": "legal",
+        "modern": "legal",
+        "legacy": "legal",
+        "pauper": "not_legal",
+        "vintage": "legal",
+        "penny": "legal",
+        "commander": "legal",
+        "oathbreaker": "legal",
+        "standardbrawl": "legal",
+        "brawl": "legal",
+        "competitivebrawl": "legal",
+        "alchemy": "legal",
+        "paupercommander": "not_legal",
+        "duel": "legal",
+        "oldschool": "not_legal",
+        "premodern": "not_legal",
+        "predh": "not_legal",
+        "tlr": "not_legal"
+      }
     },
     "Pelakka Wurm": {
+      "id": "304c635c-de4d-46ee-8ab0-e5c4d55b61b3",
       "name": "Pelakka Wurm",
       "mana_cost": "{4}{G}{G}{G}",
       "cmc": 7.0,
       "type_line": "Creature — Wurm",
       "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nWhen this creature enters, you gain 7 life.\nWhen this creature dies, draw a card.",
+      "power": "7",
+      "toughness": "7",
       "colors": [
         "G"
       ],
@@ -353,19 +638,87 @@
         "Trample"
       ],
       "layout": "normal",
-      "power": "7",
-      "toughness": "7",
       "legalities": {
-        "standard": "legal"
-      },
-      "id": "304c635c-de4d-46ee-8ab0-e5c4d55b61b3"
+        "standard": "legal",
+        "future": "legal",
+        "historic": "legal",
+        "timeless": "legal",
+        "gladiator": "legal",
+        "pioneer": "legal",
+        "modern": "legal",
+        "legacy": "legal",
+        "pauper": "not_legal",
+        "vintage": "legal",
+        "penny": "legal",
+        "commander": "legal",
+        "oathbreaker": "legal",
+        "standardbrawl": "legal",
+        "brawl": "legal",
+        "competitivebrawl": "legal",
+        "alchemy": "legal",
+        "paupercommander": "not_legal",
+        "duel": "legal",
+        "oldschool": "not_legal",
+        "premodern": "not_legal",
+        "predh": "legal",
+        "tlr": "not_legal"
+      }
+    },
+    "Primordial Pachyderm": {
+      "id": "e1a866e6-4108-4290-9680-8f1652fbcf77",
+      "name": "Primordial Pachyderm",
+      "mana_cost": "{3}{G}",
+      "cmc": 4.0,
+      "type_line": "Creature — Elephant Avatar",
+      "oracle_text": "Reach, trample\nWhen this creature enters, you gain 2 life.",
+      "power": "4",
+      "toughness": "4",
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [
+        "Reach",
+        "Trample"
+      ],
+      "layout": "normal",
+      "legalities": {
+        "standard": "legal",
+        "future": "legal",
+        "historic": "legal",
+        "timeless": "legal",
+        "gladiator": "legal",
+        "pioneer": "legal",
+        "modern": "legal",
+        "legacy": "legal",
+        "pauper": "legal",
+        "vintage": "legal",
+        "penny": "not_legal",
+        "commander": "legal",
+        "oathbreaker": "legal",
+        "standardbrawl": "legal",
+        "brawl": "legal",
+        "competitivebrawl": "legal",
+        "alchemy": "legal",
+        "paupercommander": "legal",
+        "duel": "legal",
+        "oldschool": "not_legal",
+        "premodern": "not_legal",
+        "predh": "not_legal",
+        "tlr": "not_legal"
+      }
     },
     "Rampaging Baloths": {
+      "id": "84aa18de-6acc-46cc-8e28-3046790a6751",
       "name": "Rampaging Baloths",
       "mana_cost": "{4}{G}{G}",
       "cmc": 6.0,
       "type_line": "Creature — Beast",
       "oracle_text": "Trample\nLandfall — Whenever a land you control enters, create a 4/4 green Beast creature token.",
+      "power": "6",
+      "toughness": "6",
       "colors": [
         "G"
       ],
@@ -377,19 +730,41 @@
         "Landfall"
       ],
       "layout": "normal",
-      "power": "6",
-      "toughness": "6",
       "legalities": {
-        "standard": "legal"
-      },
-      "id": "84aa18de-6acc-46cc-8e28-3046790a6751"
+        "standard": "legal",
+        "future": "legal",
+        "historic": "legal",
+        "timeless": "legal",
+        "gladiator": "legal",
+        "pioneer": "legal",
+        "modern": "legal",
+        "legacy": "legal",
+        "pauper": "not_legal",
+        "vintage": "legal",
+        "penny": "legal",
+        "commander": "legal",
+        "oathbreaker": "legal",
+        "standardbrawl": "legal",
+        "brawl": "legal",
+        "competitivebrawl": "legal",
+        "alchemy": "legal",
+        "paupercommander": "not_legal",
+        "duel": "legal",
+        "oldschool": "not_legal",
+        "premodern": "not_legal",
+        "predh": "legal",
+        "tlr": "not_legal"
+      }
     },
     "Regal Imperiosaur": {
+      "id": "36f569cc-ed09-4c27-b753-18b22ad7f425",
       "name": "Regal Imperiosaur",
       "mana_cost": "{1}{G}{G}",
       "cmc": 3.0,
       "type_line": "Creature — Dinosaur",
       "oracle_text": "Other Dinosaurs you control get +1/+1.",
+      "power": "5",
+      "toughness": "4",
       "colors": [
         "G"
       ],
@@ -398,19 +773,84 @@
       ],
       "keywords": [],
       "layout": "normal",
-      "power": "5",
-      "toughness": "4",
       "legalities": {
-        "standard": "legal"
-      },
-      "id": "36f569cc-ed09-4c27-b753-18b22ad7f425"
+        "standard": "legal",
+        "future": "legal",
+        "historic": "legal",
+        "timeless": "legal",
+        "gladiator": "legal",
+        "pioneer": "legal",
+        "modern": "legal",
+        "legacy": "legal",
+        "pauper": "not_legal",
+        "vintage": "legal",
+        "penny": "legal",
+        "commander": "legal",
+        "oathbreaker": "legal",
+        "standardbrawl": "legal",
+        "brawl": "legal",
+        "competitivebrawl": "legal",
+        "alchemy": "legal",
+        "paupercommander": "not_legal",
+        "duel": "legal",
+        "oldschool": "not_legal",
+        "premodern": "not_legal",
+        "predh": "not_legal",
+        "tlr": "legal"
+      }
+    },
+    "Samut, Hazoret's Champion": {
+      "id": "ba920f23-f05c-410e-8516-c93abedf1d4d",
+      "name": "Samut, Hazoret's Champion",
+      "mana_cost": "{1}{R}",
+      "cmc": 2.0,
+      "type_line": "Legendary Creature — Human Warrior Cleric",
+      "oracle_text": "Creatures you control have haste.",
+      "power": "2",
+      "toughness": "2",
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [],
+      "layout": "normal",
+      "legalities": {
+        "standard": "legal",
+        "future": "legal",
+        "historic": "legal",
+        "timeless": "legal",
+        "gladiator": "legal",
+        "pioneer": "legal",
+        "modern": "legal",
+        "legacy": "legal",
+        "pauper": "not_legal",
+        "vintage": "legal",
+        "penny": "legal",
+        "commander": "legal",
+        "oathbreaker": "legal",
+        "standardbrawl": "legal",
+        "brawl": "legal",
+        "competitivebrawl": "legal",
+        "alchemy": "legal",
+        "paupercommander": "not_legal",
+        "duel": "legal",
+        "oldschool": "not_legal",
+        "premodern": "not_legal",
+        "predh": "not_legal",
+        "tlr": "legal"
+      }
     },
     "Sarkhan, Dragon Ascendant": {
+      "id": "c2200646-7b7c-489d-bbae-16b03e1d7fb2",
       "name": "Sarkhan, Dragon Ascendant",
       "mana_cost": "{1}{R}",
       "cmc": 2.0,
       "type_line": "Legendary Creature — Human Druid",
       "oracle_text": "When Sarkhan enters, you may behold a Dragon. If you do, create a Treasure token. (To behold a Dragon, choose a Dragon you control or reveal a Dragon card from your hand.)\nWhenever a Dragon you control enters, put a +1/+1 counter on Sarkhan. Until end of turn, Sarkhan becomes a Dragon in addition to his other types and gains flying.",
+      "power": "2",
+      "toughness": "2",
       "colors": [
         "R"
       ],
@@ -422,19 +862,86 @@
         "Treasure"
       ],
       "layout": "normal",
-      "power": "2",
-      "toughness": "2",
       "legalities": {
-        "standard": "legal"
-      },
-      "id": "c2200646-7b7c-489d-bbae-16b03e1d7fb2"
+        "standard": "legal",
+        "future": "legal",
+        "historic": "legal",
+        "timeless": "legal",
+        "gladiator": "legal",
+        "pioneer": "legal",
+        "modern": "legal",
+        "legacy": "legal",
+        "pauper": "not_legal",
+        "vintage": "legal",
+        "penny": "legal",
+        "commander": "legal",
+        "oathbreaker": "legal",
+        "standardbrawl": "legal",
+        "brawl": "legal",
+        "competitivebrawl": "legal",
+        "alchemy": "legal",
+        "paupercommander": "not_legal",
+        "duel": "legal",
+        "oldschool": "not_legal",
+        "premodern": "not_legal",
+        "predh": "not_legal",
+        "tlr": "legal"
+      }
+    },
+    "Sazh's Chocobo": {
+      "id": "dda6b4d0-1b60-46b0-b321-b9ffe15afff4",
+      "name": "Sazh's Chocobo",
+      "mana_cost": "{G}",
+      "cmc": 1.0,
+      "type_line": "Creature — Bird",
+      "oracle_text": "Landfall — Whenever a land you control enters, put a +1/+1 counter on this creature.",
+      "power": "0",
+      "toughness": "1",
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [
+        "Landfall"
+      ],
+      "layout": "normal",
+      "legalities": {
+        "standard": "legal",
+        "future": "legal",
+        "historic": "legal",
+        "timeless": "legal",
+        "gladiator": "legal",
+        "pioneer": "legal",
+        "modern": "legal",
+        "legacy": "legal",
+        "pauper": "not_legal",
+        "vintage": "legal",
+        "penny": "not_legal",
+        "commander": "legal",
+        "oathbreaker": "legal",
+        "standardbrawl": "legal",
+        "brawl": "legal",
+        "competitivebrawl": "legal",
+        "alchemy": "legal",
+        "paupercommander": "not_legal",
+        "duel": "legal",
+        "oldschool": "not_legal",
+        "premodern": "not_legal",
+        "predh": "not_legal",
+        "tlr": "legal"
+      }
     },
     "Shock": {
+      "id": "b23900fb-efe9-43ab-9f67-4545dd01fb9c",
       "name": "Shock",
       "mana_cost": "{R}",
       "cmc": 1.0,
       "type_line": "Instant",
       "oracle_text": "Shock deals 2 damage to any target.",
+      "power": null,
+      "toughness": null,
       "colors": [
         "R"
       ],
@@ -444,16 +951,40 @@
       "keywords": [],
       "layout": "normal",
       "legalities": {
-        "standard": "legal"
-      },
-      "id": "b23900fb-efe9-43ab-9f67-4545dd01fb9c"
+        "standard": "legal",
+        "future": "legal",
+        "historic": "legal",
+        "timeless": "legal",
+        "gladiator": "legal",
+        "pioneer": "legal",
+        "modern": "legal",
+        "legacy": "legal",
+        "pauper": "legal",
+        "vintage": "legal",
+        "penny": "legal",
+        "commander": "legal",
+        "oathbreaker": "legal",
+        "standardbrawl": "legal",
+        "brawl": "legal",
+        "competitivebrawl": "legal",
+        "alchemy": "legal",
+        "paupercommander": "legal",
+        "duel": "legal",
+        "oldschool": "not_legal",
+        "premodern": "legal",
+        "predh": "legal",
+        "tlr": "legal"
+      }
     },
     "Smaug the Magnificent": {
+      "id": "6a5d8fad-2ffd-4645-8c49-907999b6cecf",
       "name": "Smaug the Magnificent",
       "mana_cost": "{2}{R}{R}",
       "cmc": 4.0,
       "type_line": "Legendary Creature — Dragon",
       "oracle_text": "Flying, haste\nWhenever Smaug attacks, he deals damage equal to the number of Treasures you control to any target.\nAt the beginning of your upkeep, create a Treasure token.",
+      "power": "4",
+      "toughness": "3",
       "colors": [
         "R"
       ],
@@ -466,19 +997,41 @@
         "Haste"
       ],
       "layout": "normal",
-      "power": "4",
-      "toughness": "3",
       "legalities": {
-        "standard": "legal"
-      },
-      "id": "6a5d8fad-2ffd-4645-8c49-907999b6cecf"
+        "standard": "legal",
+        "future": "legal",
+        "historic": "legal",
+        "timeless": "legal",
+        "gladiator": "legal",
+        "pioneer": "legal",
+        "modern": "legal",
+        "legacy": "legal",
+        "pauper": "not_legal",
+        "vintage": "legal",
+        "penny": "not_legal",
+        "commander": "legal",
+        "oathbreaker": "legal",
+        "standardbrawl": "legal",
+        "brawl": "legal",
+        "competitivebrawl": "legal",
+        "alchemy": "not_legal",
+        "paupercommander": "not_legal",
+        "duel": "legal",
+        "oldschool": "not_legal",
+        "premodern": "not_legal",
+        "predh": "not_legal",
+        "tlr": "not_legal"
+      }
     },
     "Sunspine Lynx": {
+      "id": "8995ceaf-b7e0-423c-8f3e-25212d522502",
       "name": "Sunspine Lynx",
       "mana_cost": "{2}{R}{R}",
       "cmc": 4.0,
       "type_line": "Creature — Elemental Cat",
       "oracle_text": "Players can't gain life.\nDamage can't be prevented.\nWhen this creature enters, it deals damage to each player equal to the number of nonbasic lands that player controls.",
+      "power": "5",
+      "toughness": "4",
       "colors": [
         "R"
       ],
@@ -487,19 +1040,41 @@
       ],
       "keywords": [],
       "layout": "normal",
-      "power": "5",
-      "toughness": "4",
       "legalities": {
-        "standard": "legal"
-      },
-      "id": "8995ceaf-b7e0-423c-8f3e-25212d522502"
+        "standard": "legal",
+        "future": "not_legal",
+        "historic": "legal",
+        "timeless": "legal",
+        "gladiator": "legal",
+        "pioneer": "legal",
+        "modern": "legal",
+        "legacy": "legal",
+        "pauper": "not_legal",
+        "vintage": "legal",
+        "penny": "not_legal",
+        "commander": "legal",
+        "oathbreaker": "legal",
+        "standardbrawl": "legal",
+        "brawl": "legal",
+        "competitivebrawl": "legal",
+        "alchemy": "legal",
+        "paupercommander": "not_legal",
+        "duel": "legal",
+        "oldschool": "not_legal",
+        "premodern": "not_legal",
+        "predh": "not_legal",
+        "tlr": "not_legal"
+      }
     },
     "Thrashing Brontodon": {
+      "id": "592364bf-68b5-4ea0-97d6-c7cadce940fd",
       "name": "Thrashing Brontodon",
       "mana_cost": "{1}{G}{G}",
       "cmc": 3.0,
       "type_line": "Creature — Dinosaur",
       "oracle_text": "{1}, Sacrifice this creature: Destroy target artifact or enchantment.",
+      "power": "3",
+      "toughness": "4",
       "colors": [
         "G"
       ],
@@ -508,12 +1083,31 @@
       ],
       "keywords": [],
       "layout": "normal",
-      "power": "3",
-      "toughness": "4",
       "legalities": {
-        "standard": "legal"
-      },
-      "id": "592364bf-68b5-4ea0-97d6-c7cadce940fd"
+        "standard": "legal",
+        "future": "legal",
+        "historic": "legal",
+        "timeless": "legal",
+        "gladiator": "legal",
+        "pioneer": "legal",
+        "modern": "legal",
+        "legacy": "legal",
+        "pauper": "not_legal",
+        "vintage": "legal",
+        "penny": "not_legal",
+        "commander": "legal",
+        "oathbreaker": "legal",
+        "standardbrawl": "legal",
+        "brawl": "legal",
+        "competitivebrawl": "legal",
+        "alchemy": "legal",
+        "paupercommander": "not_legal",
+        "duel": "legal",
+        "oldschool": "not_legal",
+        "premodern": "not_legal",
+        "predh": "not_legal",
+        "tlr": "legal"
+      }
     }
   }
 }
