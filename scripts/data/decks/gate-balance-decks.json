@@ -1,5 +1,5 @@
 {
-  "note": "v6 (2026-12-11): pool WIDENED beyond track2-candidate, MTG Goldfish-informed. Red goldfish-shape package (current Standard Mono-Red Aggro on mtggoldfish runs Hired Claw 4, Sunspine Lynx ~4, Nova Hellkite ~4, Samut ~2, Burst Lightning 4): -2 Channeled Dragonfire -2 Magda -2 Magmatic Hellkite -2 Sarkhan -2 Shock -> +4 Fanatical Firebrand (1-drop haste) +3 Samut (creatures you control have haste) +3 Lightning Strike (3 dmg) +Lynx to 3 (5/4 body + gain-life lockout). Green mild trim: -1 Elfsworn Giant (token factory) -2 Oracle's Restoration -2 Pelakka (lifegain) -2 Apothecary Stomper (lifegain/value) -> +2 Coliseum Behemoth (7/7 trample, no lifegain) +2 Primordial Pachyderm (4/4 reach trample) +2 Sazh's Chocobo +1 Eumidian Terrabotanist. Lands unchanged 23/26 (v3 lesson: no Forest filler).",
+  "note": "v6 (2026-12-11): pool WIDENED beyond track2-candidate, MTG Goldfish-informed. Red goldfish-shape package (current Standard Mono-Red Aggro on mtggoldfish runs Hired Claw 4, Sunspine Lynx ~4, Nova Hellkite ~4, Samut ~2, Burst Lightning 4): -2 Channeled Dragonfire -2 Magda -2 Magmatic Hellkite -2 Sarkhan -2 Shock -> +4 Fanatical Firebrand (1-drop haste) +3 Samut (creatures you control have haste) +3 Lightning Strike (3 dmg) +Lynx to 3 (5/4 body + gain-life lockout). Green mild trim: -1 Elfsworn Giant (token factory) -2 Oracle's Restoration -2 Pelakka (lifegain) -2 Apothecary Stomper (lifegain/value) -> +2 Coliseum Behemoth (7/7 trample, no lifegain) +2 Primordial Pachyderm (4/4 reach trample) +2 Sazh's Chocobo +1 Eumidian Terrabotanist. Lands unchanged 23/26 (v3 lesson: no Forest filler). | FIX 1:50 AM ET Dec 11: first v6 dispatch (run 48716645110) crashed in yardstick deck-parse because the rebuild dropped the basic-land card records the script requires for Mountain/Forest; re-added them verbatim from the v5 file.",
   "decks": {
     "red-aggro-gate": {
       "source": "tuned from mono-red-aggro (track2-candidate-decks.json), 2026-12-10",
@@ -1108,6 +1108,43 @@
         "predh": "not_legal",
         "tlr": "legal"
       }
+    },
+    "Mountain": {
+      "name": "Mountain",
+      "mana_cost": "",
+      "cmc": 0.0,
+      "type_line": "Basic Land — Mountain",
+      "oracle_text": "({T}: Add {R}.)",
+      "colors": [],
+      "color_identity": [
+        "R"
+      ],
+      "keywords": [],
+      "layout": "normal",
+      "produced_mana": [
+        "R"
+      ],
+      "legalities": {
+        "standard": "legal"
+      },
+      "id": "2a844b96-6616-4c39-8f4f-5d14a3b2bd55"
+    },
+    "Forest": {
+      "name": "Forest",
+      "mana_cost": "",
+      "cmc": 0.0,
+      "type_line": "Basic Land — Forest",
+      "oracle_text": "({T}: Add {G}.)",
+      "colors": [],
+      "color_identity": [
+        "G"
+      ],
+      "keywords": [],
+      "layout": "normal",
+      "legalities": {
+        "standard": "legal"
+      },
+      "id": "2e781bfd-f8cb-4d20-b977-4359f3a21311"
     }
   }
 }
