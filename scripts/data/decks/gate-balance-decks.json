@@ -5,16 +5,16 @@
       "source": "tuned from mono-red-aggro (track2-candidate-decks.json), 2026-12-10",
       "main": {
         "Burst Lightning": 4,
-        "Channeled Dragonfire": 4,
+        "Channeled Dragonfire": 3,
         "Hired Claw": 4,
         "Magda, the Hoardmaster": 4,
-        "Magmatic Hellkite": 4,
+        "Magmatic Hellkite": 2,
         "Mountain": 23,
         "Nova Hellkite": 4,
         "Sarkhan, Dragon Ascendant": 4,
         "Shock": 4,
         "Smaug the Magnificent": 4,
-        "Sunspine Lynx": 1
+        "Sunspine Lynx": 4
       }
     },
     "green-ramp-gate": {
