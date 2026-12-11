@@ -5,22 +5,22 @@
       "source": "tuned from mono-red-aggro (track2-candidate-decks.json), 2026-12-10",
       "main": {
         "Burst Lightning": 4,
-        "Channeled Dragonfire": 3,
+        "Channeled Dragonfire": 4,
         "Hired Claw": 4,
         "Magda, the Hoardmaster": 4,
-        "Magmatic Hellkite": 2,
+        "Magmatic Hellkite": 4,
         "Mountain": 23,
         "Nova Hellkite": 4,
         "Sarkhan, Dragon Ascendant": 4,
         "Shock": 4,
         "Smaug the Magnificent": 4,
-        "Sunspine Lynx": 4
+        "Sunspine Lynx": 1
       }
     },
     "green-ramp-gate": {
       "source": "tuned from mono-green-ramp (track2-candidate-decks.json), 2026-12-10",
       "main": {
-        "Llanowar Elves": 3,
+        "Llanowar Elves": 4,
         "Druid of the Cowl": 4,
         "Thrashing Brontodon": 4,
         "Regal Imperiosaur": 4,
@@ -29,7 +29,7 @@
         "Apothecary Stomper": 4,
         "Pelakka Wurm": 4,
         "Oracle's Restoration": 2,
-        "Forest": 27
+        "Forest": 26
       }
     }
   },
