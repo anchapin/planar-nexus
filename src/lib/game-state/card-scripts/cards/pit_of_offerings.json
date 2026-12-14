@@ -1,0 +1,12 @@
+{
+  "name": "Pit of Offerings",
+  "oracle": "This land enters tapped. / When this land enters, exile up to three target cards from graveyards. / {T}: Add {C}. / {T}: Add one mana of any of the exiled cards' colors.",
+  "entersTapped": true,
+  "activated": [
+    {
+      "text": "Add {C}.",
+      "cost": { "tap": true },
+      "effects": [{ "op": "AddMana", "amount": 1, "colors": ["C"] }]
+    }
+  ]
+}

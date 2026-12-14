@@ -1,0 +1,2274 @@
+{
+ "source": "legenvd_probes2: single-factor pass-driver isolation for D8 (turn vs hand-size vs opp-Jace vs own-creature), read-only diagnosis Dec 14 2026",
+ "schema_version": 3,
+ "cases": [
+  {
+   "id": "P2-CTRL-D8",
+   "ts": "15:00",
+   "decision": {
+    "turn": 5,
+    "phase": "MAIN1",
+    "active": true,
+    "life": [
+     19,
+     17
+    ],
+    "hand": [
+     {
+      "name": "Earthbender Ascension",
+      "type": "Enchantment",
+      "cost": "{2}{G}",
+      "cmc": 3.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Sapling Nursery",
+      "type": "Enchantment",
+      "cost": "{6}{G}{G}",
+      "cmc": 8.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "opp_hand_size": 6,
+    "battlefield": [
+     {
+      "name": "Mossborn Hydra",
+      "type": "Creature \u2014 Elemental Hydra",
+      "cost": "{2}{G}",
+      "cmc": 3.0,
+      "creature": true,
+      "land": false,
+      "tapped": false,
+      "sick": false,
+      "power": 0,
+      "toughness": 0,
+      "p1p1": 3
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "opp_battlefield": [
+     {
+      "name": "Plains",
+      "type": "Basic Land - Plains",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Plains",
+      "type": "Basic Land - Plains",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Island",
+      "type": "Basic Land - Island",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Island",
+      "type": "Basic Land - Island",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Jace",
+      "type": "Token Planeswalker - Jace",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "graveyard": [
+     "Llanowar Elves"
+    ],
+    "opp_graveyard": [],
+    "library": [
+     49,
+     55
+    ],
+    "deck": "standard-landfall-meta",
+    "opp_deck": "unknown",
+    "t": "priority",
+    "options": [
+     {
+      "card": {
+       "name": "Earthbender Ascension",
+       "type": "Enchantment",
+       "cost": "{2}{G}",
+       "cmc": 3.0,
+       "creature": false,
+       "land": false,
+       "tapped": false,
+       "sick": false
+      },
+      "land": false,
+      "spell": true
+     }
+    ]
+   },
+   "label": {
+    "option_index": null,
+    "action": "cast Earthbender Ascension"
+   },
+   "mana_sources": 4,
+   "notes": [
+    "control: unchanged D8 (eval MISS, name-invariant pass ~0.09)"
+   ]
+  },
+  {
+   "id": "P2-CTRL-D11",
+   "ts": "22:50",
+   "decision": {
+    "turn": 4,
+    "phase": "MAIN1",
+    "active": true,
+    "life": [
+     18,
+     20
+    ],
+    "hand": [
+     {
+      "name": "Earthbender Ascension",
+      "type": "Enchantment",
+      "cost": "{2}{G}",
+      "cmc": 3.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "opp_hand_size": 6,
+    "battlefield": [
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Llanowar Elves",
+      "type": "Creature \u2014 Elf Druid",
+      "cost": "{G}",
+      "cmc": 1.0,
+      "creature": true,
+      "land": false,
+      "tapped": false,
+      "sick": false,
+      "power": 1,
+      "toughness": 1
+     }
+    ],
+    "opp_battlefield": [
+     {
+      "name": "Plains",
+      "type": "Basic Land - Plains",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Plains",
+      "type": "Basic Land - Plains",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Island",
+      "type": "Basic Land - Island",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "graveyard": [
+     "Sazh's Chocobo",
+     "Pit of Offerings"
+    ],
+    "opp_graveyard": [],
+    "library": [
+     50,
+     57
+    ],
+    "deck": "standard-landfall-meta",
+    "opp_deck": "unknown",
+    "t": "priority",
+    "options": [
+     {
+      "card": {
+       "name": "Earthbender Ascension",
+       "type": "Enchantment",
+       "cost": "{2}{G}",
+       "cmc": 3.0,
+       "creature": false,
+       "land": false,
+       "tapped": false,
+       "sick": false
+      },
+      "land": false,
+      "spell": true
+     }
+    ]
+   },
+   "label": {
+    "option_index": 0,
+    "action": "cast Earthbender Ascension"
+   },
+   "mana_sources": 4,
+   "notes": [
+    "control: unchanged D11 (eval MATCH 0.572)"
+   ]
+  },
+  {
+   "id": "P2-D13-turn4",
+   "ts": "29:08",
+   "decision": {
+    "turn": 5,
+    "phase": "MAIN1",
+    "active": true,
+    "life": [
+     17,
+     20
+    ],
+    "hand": [
+     {
+      "name": "Earthbender Ascension",
+      "type": "Enchantment",
+      "cost": "{2}{G}",
+      "cmc": 3.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Mossborn Hydra",
+      "type": "Creature \u2014 Elemental Hydra",
+      "cost": "{2}{G}",
+      "cmc": 3.0,
+      "creature": true,
+      "land": false,
+      "tapped": false,
+      "sick": false,
+      "power": 0,
+      "toughness": 0
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "opp_hand_size": 6,
+    "battlefield": [
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "opp_battlefield": [
+     {
+      "name": "Plains",
+      "type": "Basic Land - Plains",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Plains",
+      "type": "Basic Land - Plains",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Island",
+      "type": "Basic Land - Island",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Island",
+      "type": "Basic Land - Island",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "graveyard": [
+     "Llanowar Elves"
+    ],
+    "opp_graveyard": [
+     "Llanowar Elves"
+    ],
+    "library": [
+     50,
+     56
+    ],
+    "deck": "standard-landfall-meta",
+    "opp_deck": "unknown",
+    "t": "priority",
+    "options": [
+     {
+      "card": {
+       "name": "Earthbender Ascension",
+       "type": "Enchantment",
+       "cost": "{2}{G}",
+       "cmc": 3.0,
+       "creature": false,
+       "land": false,
+       "tapped": false,
+       "sick": false
+      },
+      "land": false,
+      "spell": true
+     }
+    ]
+   },
+   "label": {
+    "option_index": 0,
+    "action": "cast Earthbender Ascension"
+   },
+   "mana_sources": 4,
+   "notes": [
+    "single-factor: turn 5->4 (pass case; flips to cast?)"
+   ]
+  },
+  {
+   "id": "P2-D13-hand4",
+   "ts": "29:08",
+   "decision": {
+    "turn": 5,
+    "phase": "MAIN1",
+    "active": true,
+    "life": [
+     17,
+     20
+    ],
+    "hand": [
+     {
+      "name": "Earthbender Ascension",
+      "type": "Enchantment",
+      "cost": "{2}{G}",
+      "cmc": 3.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Mossborn Hydra",
+      "type": "Creature \u2014 Elemental Hydra",
+      "cost": "{2}{G}",
+      "cmc": 3.0,
+      "creature": true,
+      "land": false,
+      "tapped": false,
+      "sick": false,
+      "power": 0,
+      "toughness": 0
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "opp_hand_size": 6,
+    "battlefield": [
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "opp_battlefield": [
+     {
+      "name": "Plains",
+      "type": "Basic Land - Plains",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Plains",
+      "type": "Basic Land - Plains",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Island",
+      "type": "Basic Land - Island",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Island",
+      "type": "Basic Land - Island",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "graveyard": [
+     "Llanowar Elves"
+    ],
+    "opp_graveyard": [
+     "Llanowar Elves"
+    ],
+    "library": [
+     50,
+     56
+    ],
+    "deck": "standard-landfall-meta",
+    "opp_deck": "unknown",
+    "t": "priority",
+    "options": [
+     {
+      "card": {
+       "name": "Earthbender Ascension",
+       "type": "Enchantment",
+       "cost": "{2}{G}",
+       "cmc": 3.0,
+       "creature": false,
+       "land": false,
+       "tapped": false,
+       "sick": false
+      },
+      "land": false,
+      "spell": true
+     }
+    ]
+   },
+   "label": {
+    "option_index": 0,
+    "action": "cast Earthbender Ascension"
+   },
+   "mana_sources": 4,
+   "notes": [
+    "single-factor: hand 5->4 (pass case; flips to cast?)"
+   ]
+  },
+  {
+   "id": "P2-D13-ownCreature",
+   "ts": "29:08",
+   "decision": {
+    "turn": 5,
+    "phase": "MAIN1",
+    "active": true,
+    "life": [
+     17,
+     20
+    ],
+    "hand": [
+     {
+      "name": "Earthbender Ascension",
+      "type": "Enchantment",
+      "cost": "{2}{G}",
+      "cmc": 3.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Mossborn Hydra",
+      "type": "Creature \u2014 Elemental Hydra",
+      "cost": "{2}{G}",
+      "cmc": 3.0,
+      "creature": true,
+      "land": false,
+      "tapped": false,
+      "sick": false,
+      "power": 0,
+      "toughness": 0
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "opp_hand_size": 6,
+    "battlefield": [
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Llanowar Elves",
+      "type": "Creature \u2014 Elf Druid",
+      "cost": "{G}",
+      "cmc": 1.0,
+      "creature": true,
+      "land": false,
+      "tapped": false,
+      "sick": false,
+      "power": 1,
+      "toughness": 1
+     }
+    ],
+    "opp_battlefield": [
+     {
+      "name": "Plains",
+      "type": "Basic Land - Plains",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Plains",
+      "type": "Basic Land - Plains",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Island",
+      "type": "Basic Land - Island",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Island",
+      "type": "Basic Land - Island",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "graveyard": [
+     "Llanowar Elves"
+    ],
+    "opp_graveyard": [
+     "Llanowar Elves"
+    ],
+    "library": [
+     50,
+     56
+    ],
+    "deck": "standard-landfall-meta",
+    "opp_deck": "unknown",
+    "t": "priority",
+    "options": [
+     {
+      "card": {
+       "name": "Earthbender Ascension",
+       "type": "Enchantment",
+       "cost": "{2}{G}",
+       "cmc": 3.0,
+       "creature": false,
+       "land": false,
+       "tapped": false,
+       "sick": false
+      },
+      "land": false,
+      "spell": true
+     }
+    ]
+   },
+   "label": {
+    "option_index": 0,
+    "action": "cast Earthbender Ascension"
+   },
+   "mana_sources": 4,
+   "notes": [
+    "single-factor: add Llanowar Elves to own battlefield (pass case; flips to cast?)"
+   ]
+  },
+  {
+   "id": "P2-D11-turn5",
+   "ts": "22:50",
+   "decision": {
+    "turn": 5,
+    "phase": "MAIN1",
+    "active": true,
+    "life": [
+     18,
+     20
+    ],
+    "hand": [
+     {
+      "name": "Earthbender Ascension",
+      "type": "Enchantment",
+      "cost": "{2}{G}",
+      "cmc": 3.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "opp_hand_size": 6,
+    "battlefield": [
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Llanowar Elves",
+      "type": "Creature \u2014 Elf Druid",
+      "cost": "{G}",
+      "cmc": 1.0,
+      "creature": true,
+      "land": false,
+      "tapped": false,
+      "sick": false,
+      "power": 1,
+      "toughness": 1
+     }
+    ],
+    "opp_battlefield": [
+     {
+      "name": "Plains",
+      "type": "Basic Land - Plains",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Plains",
+      "type": "Basic Land - Plains",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Island",
+      "type": "Basic Land - Island",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "graveyard": [
+     "Sazh's Chocobo",
+     "Pit of Offerings"
+    ],
+    "opp_graveyard": [],
+    "library": [
+     50,
+     57
+    ],
+    "deck": "standard-landfall-meta",
+    "opp_deck": "unknown",
+    "t": "priority",
+    "options": [
+     {
+      "card": {
+       "name": "Earthbender Ascension",
+       "type": "Enchantment",
+       "cost": "{2}{G}",
+       "cmc": 3.0,
+       "creature": false,
+       "land": false,
+       "tapped": false,
+       "sick": false
+      },
+      "land": false,
+      "spell": true
+     }
+    ]
+   },
+   "label": {
+    "option_index": 0,
+    "action": "cast Earthbender Ascension"
+   },
+   "mana_sources": 4,
+   "notes": [
+    "single-factor: turn 4->5 (cast case; flips to pass?)"
+   ]
+  },
+  {
+   "id": "P2-D11-hand5",
+   "ts": "22:50",
+   "decision": {
+    "turn": 4,
+    "phase": "MAIN1",
+    "active": true,
+    "life": [
+     18,
+     20
+    ],
+    "hand": [
+     {
+      "name": "Earthbender Ascension",
+      "type": "Enchantment",
+      "cost": "{2}{G}",
+      "cmc": 3.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "opp_hand_size": 6,
+    "battlefield": [
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Llanowar Elves",
+      "type": "Creature \u2014 Elf Druid",
+      "cost": "{G}",
+      "cmc": 1.0,
+      "creature": true,
+      "land": false,
+      "tapped": false,
+      "sick": false,
+      "power": 1,
+      "toughness": 1
+     }
+    ],
+    "opp_battlefield": [
+     {
+      "name": "Plains",
+      "type": "Basic Land - Plains",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Plains",
+      "type": "Basic Land - Plains",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Island",
+      "type": "Basic Land - Island",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "graveyard": [
+     "Sazh's Chocobo",
+     "Pit of Offerings"
+    ],
+    "opp_graveyard": [],
+    "library": [
+     50,
+     57
+    ],
+    "deck": "standard-landfall-meta",
+    "opp_deck": "unknown",
+    "t": "priority",
+    "options": [
+     {
+      "card": {
+       "name": "Earthbender Ascension",
+       "type": "Enchantment",
+       "cost": "{2}{G}",
+       "cmc": 3.0,
+       "creature": false,
+       "land": false,
+       "tapped": false,
+       "sick": false
+      },
+      "land": false,
+      "spell": true
+     }
+    ]
+   },
+   "label": {
+    "option_index": 0,
+    "action": "cast Earthbender Ascension"
+   },
+   "mana_sources": 4,
+   "notes": [
+    "single-factor: hand 4->5 (cast case; flips to pass?)"
+   ]
+  },
+  {
+   "id": "P2-D11-addJace",
+   "ts": "22:50",
+   "decision": {
+    "turn": 4,
+    "phase": "MAIN1",
+    "active": true,
+    "life": [
+     18,
+     20
+    ],
+    "hand": [
+     {
+      "name": "Earthbender Ascension",
+      "type": "Enchantment",
+      "cost": "{2}{G}",
+      "cmc": 3.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "opp_hand_size": 6,
+    "battlefield": [
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Llanowar Elves",
+      "type": "Creature \u2014 Elf Druid",
+      "cost": "{G}",
+      "cmc": 1.0,
+      "creature": true,
+      "land": false,
+      "tapped": false,
+      "sick": false,
+      "power": 1,
+      "toughness": 1
+     }
+    ],
+    "opp_battlefield": [
+     {
+      "name": "Plains",
+      "type": "Basic Land - Plains",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Plains",
+      "type": "Basic Land - Plains",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Island",
+      "type": "Basic Land - Island",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Jace",
+      "type": "Token Planeswalker - Jace",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "graveyard": [
+     "Sazh's Chocobo",
+     "Pit of Offerings"
+    ],
+    "opp_graveyard": [],
+    "library": [
+     50,
+     57
+    ],
+    "deck": "standard-landfall-meta",
+    "opp_deck": "unknown",
+    "t": "priority",
+    "options": [
+     {
+      "card": {
+       "name": "Earthbender Ascension",
+       "type": "Enchantment",
+       "cost": "{2}{G}",
+       "cmc": 3.0,
+       "creature": false,
+       "land": false,
+       "tapped": false,
+       "sick": false
+      },
+      "land": false,
+      "spell": true
+     }
+    ]
+   },
+   "label": {
+    "option_index": 0,
+    "action": "cast Earthbender Ascension"
+   },
+   "mana_sources": 4,
+   "notes": [
+    "single-factor: add Jace to opp battlefield (cast case; flips to pass?)"
+   ]
+  },
+  {
+   "id": "P2-D8-noJace",
+   "ts": "15:00",
+   "decision": {
+    "turn": 5,
+    "phase": "MAIN1",
+    "active": true,
+    "life": [
+     19,
+     17
+    ],
+    "hand": [
+     {
+      "name": "Earthbender Ascension",
+      "type": "Enchantment",
+      "cost": "{2}{G}",
+      "cmc": 3.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Sapling Nursery",
+      "type": "Enchantment",
+      "cost": "{6}{G}{G}",
+      "cmc": 8.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "opp_hand_size": 6,
+    "battlefield": [
+     {
+      "name": "Mossborn Hydra",
+      "type": "Creature \u2014 Elemental Hydra",
+      "cost": "{2}{G}",
+      "cmc": 3.0,
+      "creature": true,
+      "land": false,
+      "tapped": false,
+      "sick": false,
+      "power": 0,
+      "toughness": 0,
+      "p1p1": 3
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "opp_battlefield": [
+     {
+      "name": "Plains",
+      "type": "Basic Land - Plains",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Plains",
+      "type": "Basic Land - Plains",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Island",
+      "type": "Basic Land - Island",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Island",
+      "type": "Basic Land - Island",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "graveyard": [
+     "Llanowar Elves"
+    ],
+    "opp_graveyard": [],
+    "library": [
+     49,
+     55
+    ],
+    "deck": "standard-landfall-meta",
+    "opp_deck": "unknown",
+    "t": "priority",
+    "options": [
+     {
+      "card": {
+       "name": "Earthbender Ascension",
+       "type": "Enchantment",
+       "cost": "{2}{G}",
+       "cmc": 3.0,
+       "creature": false,
+       "land": false,
+       "tapped": false,
+       "sick": false
+      },
+      "land": false,
+      "spell": true
+     }
+    ]
+   },
+   "label": {
+    "option_index": 0,
+    "action": "cast Earthbender Ascension"
+   },
+   "mana_sources": 4,
+   "notes": [
+    "single-factor: remove Jace from opp battlefield (pass case; flips to cast?)"
+   ]
+  },
+  {
+   "id": "P2-D8-noOwnHydra",
+   "ts": "15:00",
+   "decision": {
+    "turn": 5,
+    "phase": "MAIN1",
+    "active": true,
+    "life": [
+     19,
+     17
+    ],
+    "hand": [
+     {
+      "name": "Earthbender Ascension",
+      "type": "Enchantment",
+      "cost": "{2}{G}",
+      "cmc": 3.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Sapling Nursery",
+      "type": "Enchantment",
+      "cost": "{6}{G}{G}",
+      "cmc": 8.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "opp_hand_size": 6,
+    "battlefield": [
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "opp_battlefield": [
+     {
+      "name": "Plains",
+      "type": "Basic Land - Plains",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Plains",
+      "type": "Basic Land - Plains",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Island",
+      "type": "Basic Land - Island",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Island",
+      "type": "Basic Land - Island",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Jace",
+      "type": "Token Planeswalker - Jace",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "graveyard": [
+     "Llanowar Elves"
+    ],
+    "opp_graveyard": [],
+    "library": [
+     49,
+     55
+    ],
+    "deck": "standard-landfall-meta",
+    "opp_deck": "unknown",
+    "t": "priority",
+    "options": [
+     {
+      "card": {
+       "name": "Earthbender Ascension",
+       "type": "Enchantment",
+       "cost": "{2}{G}",
+       "cmc": 3.0,
+       "creature": false,
+       "land": false,
+       "tapped": false,
+       "sick": false
+      },
+      "land": false,
+      "spell": true
+     }
+    ]
+   },
+   "label": {
+    "option_index": 0,
+    "action": "cast Earthbender Ascension"
+   },
+   "mana_sources": 4,
+   "notes": [
+    "single-factor: remove own Mossborn Hydra from battlefield (pass case; flips to cast?)"
+   ]
+  },
+  {
+   "id": "P2-D8-turn4",
+   "ts": "15:00",
+   "decision": {
+    "turn": 4,
+    "phase": "MAIN1",
+    "active": true,
+    "life": [
+     19,
+     17
+    ],
+    "hand": [
+     {
+      "name": "Earthbender Ascension",
+      "type": "Enchantment",
+      "cost": "{2}{G}",
+      "cmc": 3.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Sapling Nursery",
+      "type": "Enchantment",
+      "cost": "{6}{G}{G}",
+      "cmc": 8.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "opp_hand_size": 6,
+    "battlefield": [
+     {
+      "name": "Mossborn Hydra",
+      "type": "Creature \u2014 Elemental Hydra",
+      "cost": "{2}{G}",
+      "cmc": 3.0,
+      "creature": true,
+      "land": false,
+      "tapped": false,
+      "sick": false,
+      "power": 0,
+      "toughness": 0,
+      "p1p1": 3
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "opp_battlefield": [
+     {
+      "name": "Plains",
+      "type": "Basic Land - Plains",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Plains",
+      "type": "Basic Land - Plains",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Island",
+      "type": "Basic Land - Island",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Island",
+      "type": "Basic Land - Island",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Jace",
+      "type": "Token Planeswalker - Jace",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "graveyard": [
+     "Llanowar Elves"
+    ],
+    "opp_graveyard": [],
+    "library": [
+     49,
+     55
+    ],
+    "deck": "standard-landfall-meta",
+    "opp_deck": "unknown",
+    "t": "priority",
+    "options": [
+     {
+      "card": {
+       "name": "Earthbender Ascension",
+       "type": "Enchantment",
+       "cost": "{2}{G}",
+       "cmc": 3.0,
+       "creature": false,
+       "land": false,
+       "tapped": false,
+       "sick": false
+      },
+      "land": false,
+      "spell": true
+     }
+    ]
+   },
+   "label": {
+    "option_index": 0,
+    "action": "cast Earthbender Ascension"
+   },
+   "mana_sources": 4,
+   "notes": [
+    "single-factor: turn 5->4 (pass case; flips to cast?)"
+   ]
+  },
+  {
+   "id": "P2-D8-hand4",
+   "ts": "15:00",
+   "decision": {
+    "turn": 5,
+    "phase": "MAIN1",
+    "active": true,
+    "life": [
+     19,
+     17
+    ],
+    "hand": [
+     {
+      "name": "Earthbender Ascension",
+      "type": "Enchantment",
+      "cost": "{2}{G}",
+      "cmc": 3.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "{7}",
+      "cmc": 7.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "opp_hand_size": 6,
+    "battlefield": [
+     {
+      "name": "Mossborn Hydra",
+      "type": "Creature \u2014 Elemental Hydra",
+      "cost": "{2}{G}",
+      "cmc": 3.0,
+      "creature": true,
+      "land": false,
+      "tapped": false,
+      "sick": false,
+      "power": 0,
+      "toughness": 0,
+      "p1p1": 3
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Forest",
+      "type": "Basic Land - Forest",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "opp_battlefield": [
+     {
+      "name": "Plains",
+      "type": "Basic Land - Plains",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Plains",
+      "type": "Basic Land - Plains",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Island",
+      "type": "Basic Land - Island",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Island",
+      "type": "Basic Land - Island",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": true,
+      "tapped": false,
+      "sick": false
+     },
+     {
+      "name": "Jace",
+      "type": "Token Planeswalker - Jace",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     }
+    ],
+    "graveyard": [
+     "Llanowar Elves"
+    ],
+    "opp_graveyard": [],
+    "library": [
+     49,
+     55
+    ],
+    "deck": "standard-landfall-meta",
+    "opp_deck": "unknown",
+    "t": "priority",
+    "options": [
+     {
+      "card": {
+       "name": "Earthbender Ascension",
+       "type": "Enchantment",
+       "cost": "{2}{G}",
+       "cmc": 3.0,
+       "creature": false,
+       "land": false,
+       "tapped": false,
+       "sick": false
+      },
+      "land": false,
+      "spell": true
+     }
+    ]
+   },
+   "label": {
+    "option_index": 0,
+    "action": "cast Earthbender Ascension"
+   },
+   "mana_sources": 4,
+   "notes": [
+    "single-factor: remove Sapling Nursery (hand 5->4; flips to cast?)"
+   ]
+  }
+ ]
+}
