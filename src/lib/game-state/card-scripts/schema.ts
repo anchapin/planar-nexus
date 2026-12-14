@@ -1988,9 +1988,11 @@ export const PutCountersSchema = z
     (e) =>
       e.use_source_power ||
       (typeof e.amount === "number" && e.amount >= 1) ||
-      e.amount === "X",
+      e.amount === "X" ||
+      e.amount === "double",
     {
-      message: "amount is required (>=1 or 'X') unless use_source_power is set",
+      message:
+        "amount is required (>=1, 'X', or 'double') unless use_source_power is set",
     },
   )
   .refine((e) => e.target_each === undefined || e.counter === "+1/+1", {

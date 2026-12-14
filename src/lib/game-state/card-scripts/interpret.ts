@@ -3313,7 +3313,9 @@ function applyEffect(
           ? sourceId
             ? Math.max(0, getEffectivePower(state.cards.get(sourceId)!))
             : 0
-          : (effect.amount ?? 0);
+          : typeof effect.amount === "number"
+            ? effect.amount
+            : 0; // target_each takes a plain count ('double' is single-target only)
         if (amount <= 0) return state;
         const cards = new Map(state.cards);
         for (const card of cards.values()) {
