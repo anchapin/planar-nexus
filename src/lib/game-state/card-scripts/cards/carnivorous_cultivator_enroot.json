@@ -1,0 +1,11 @@
+{
+  "name": "Carnivorous Cultivator // Enroot",
+  "oracle": "Deathtouch\nThis creature enters prepared.\nWhenever this creature deals combat damage to a player, return target land card from your graveyard to your hand.",
+  "statics": [
+    {
+      "text": "Deathtouch",
+      "affects": { "controller": "you", "self": true },
+      "keywords": ["deathtouch"]
+    }
+  ]
+}

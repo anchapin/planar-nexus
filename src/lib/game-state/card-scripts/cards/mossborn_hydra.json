@@ -1,0 +1,39 @@
+{
+  "name": "Mossborn Hydra",
+  "oracle": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nThis creature enters with a +1/+1 counter on it.\nLandfall — Whenever a land you control enters, double the number of +1/+1 counters on this creature.",
+  "statics": [
+    {
+      "text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+      "affects": { "controller": "you", "self": true },
+      "keywords": ["trample"]
+    }
+  ],
+  "triggers": [
+    {
+      "text": "This creature enters with a +1/+1 counter on it.",
+      "event": "etb",
+      "subject": "self",
+      "effects": [
+        {
+          "op": "PutCounters",
+          "counter": "+1/+1",
+          "amount": 1,
+          "target": "self"
+        }
+      ]
+    },
+    {
+      "text": "Landfall — Whenever a land you control enters, double the number of +1/+1 counters on this creature.",
+      "event": "landfall",
+      "subject": "self",
+      "effects": [
+        {
+          "op": "PutCounters",
+          "counter": "+1/+1",
+          "amount": "double",
+          "target": "self"
+        }
+      ]
+    }
+  ]
+}
