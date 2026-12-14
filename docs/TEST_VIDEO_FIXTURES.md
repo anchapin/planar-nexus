@@ -109,7 +109,7 @@ rg 'expect\([a-z_]+\.gameState\)\.toBeDefined\(\)' src/lib/game-state/__tests__/
 npm test --silent
 <!-- TEST_COUNT:START -->
 # → Test Suites: 900 passed, 900 total  (--listTests: 900 files)
-# → Tests: 15362 passed, 5 skipped, 15367 total
+# → Tests: 15366 passed, 5 skipped, 15371 total
 <!-- TEST_COUNT:END -->
 
 # Guard test alone
