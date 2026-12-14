@@ -1898,7 +1898,18 @@ export const PutCountersSchema = z
      * `withX` does NOT substitute the runtime-X enum value; the
      * interpreter reads `effect.X` at resolution time.
      */
-    amount: xCount.optional(),
+    /**
+     * `"double"` (issue: LegenVD decision-agreement eval, Mossborn
+     * Hydra): double the number of counters already on the target —
+     * "Landfall — Whenever a land you control enters, double the
+     * number of +1/+1 counters on this creature." The interpreter
+     * reads the target's current counter count at apply-time and adds
+     * that many. Only supported on the single-target path (not
+     * `target_each`).
+     */
+    amount: z
+      .union([z.number().int().min(1), X, z.literal("double")])
+      .optional(),
     /**
      * Runtime X resolver for `amount`. When set, the interpreter
      * substitutes the resolved integer at apply-time instead of the
@@ -1977,9 +1988,11 @@ export const PutCountersSchema = z
     (e) =>
       e.use_source_power ||
       (typeof e.amount === "number" && e.amount >= 1) ||
-      e.amount === "X",
+      e.amount === "X" ||
+      e.amount === "double",
     {
-      message: "amount is required (>=1 or 'X') unless use_source_power is set",
+      message:
+        "amount is required (>=1, 'X', or 'double') unless use_source_power is set",
     },
   )
   .refine((e) => e.target_each === undefined || e.counter === "+1/+1", {

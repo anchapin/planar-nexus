@@ -3313,7 +3313,9 @@ function applyEffect(
           ? sourceId
             ? Math.max(0, getEffectivePower(state.cards.get(sourceId)!))
             : 0
-          : (effect.amount ?? 0);
+          : typeof effect.amount === "number"
+            ? effect.amount
+            : 0; // target_each takes a plain count ('double' is single-target only)
         if (amount <= 0) return state;
         const cards = new Map(state.cards);
         for (const card of cards.values()) {
@@ -3350,6 +3352,12 @@ function applyEffect(
         ? sourceId
           ? Math.max(0, getEffectivePower(state.cards.get(sourceId)!))
           : 0
+        : effect.amount === "double"
+          ? // Mossborn Hydra (LegenVD decision-agreement eval): "double
+            // the number of +1/+1 counters on this creature" — read the
+            // target's current counter count at apply-time and add that
+            // many again. Single-target path only (not `target_each`).
+            card.counters.find((c) => c.type === effect.counter)?.count ?? 0
         : effect.X === "manaValueOfTriggeringSpell"
           ? resolveManaValueOfTriggeringSpell(state, {
               triggeringStackObjectId: ctx.triggeringStackObjectId as
