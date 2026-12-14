@@ -1084,7 +1084,16 @@
       "tapped": false,
       "sick": false
      },
-     null
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     }
     ],
     "graveyard": [],
     "opp_graveyard": [],
@@ -1266,7 +1275,16 @@
       "tapped": false,
       "sick": false
      },
-     null
+     {
+      "name": "Unknown",
+      "type": "Unknown",
+      "cost": "",
+      "cmc": 0.0,
+      "creature": false,
+      "land": false,
+      "tapped": false,
+      "sick": false
+     }
     ],
     "graveyard": [],
     "opp_graveyard": [],
