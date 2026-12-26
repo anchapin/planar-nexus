@@ -1,4 +1,12 @@
 {
   "$comment": "Time-boxed npm audit exceptions read by scripts/security/check-npm-audit.mjs. Each entry needs an advisory id, the package, why it is not reachable, an ISO expiry date, and a tracking issue. An expired entry fails CI so it gets re-reviewed rather than renewed on autopilot.",
-  "exceptions": []
+  "exceptions": [
+    {
+      "id": "GHSA-wp8c-jm64-5g84",
+      "package": "parse5",
+      "reason": "Dev-only transitive dependency via jsdom 26 in the Jest test environment; not shipped and not run in production paths. The advisory is a denial of service in HTML parsing, and the only HTML parsed is local test fixtures. No upgrade path until jsdom 27.4: jsdom 26.1.0 (the last 26.x, pinned by jest-environment-jsdom) requires parse5 ^7, and parse5 8 is ESM-only while jsdom 26 is CommonJS.",
+      "expires": "2027-03-31",
+      "issue": "https://github.com/anchapin/planar-nexus/issues/3018"
+    }
+  ]
 }
