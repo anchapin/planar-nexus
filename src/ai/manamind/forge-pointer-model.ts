@@ -12,7 +12,9 @@
 
 import {
   FORGE_POINTER_INPUTS,
+  cardFeatures,
   packDecision,
+  type BridgeCard,
   type ForgeDecision,
 } from "./forge-pointer-features";
 
@@ -65,6 +67,12 @@ interface OrtTensorLike {
 interface OrtSessionLike {
   /** Graph input names; a v1 model has no deck inputs (manamind #96). */
   inputNames?: readonly string[];
+  /**
+   * Per-input graph metadata, parallel to `inputNames`; the tensor entries
+   * carry the declared `dims`. Optional: older runtimes and test fakes may
+   * omit it, and the schema guard below simply skips when it is missing.
+   */
+  inputMetadata?: readonly { dims?: readonly (number | bigint | string)[]; shape?: readonly (number | bigint | string)[] }[];
   run(feeds: Record<string, unknown>): Promise<Record<string, OrtTensorLike>>;
 }
 
@@ -126,6 +134,31 @@ export async function createForgePointerModel(
 ): Promise<ForgePointerModel> {
   const schemaVersion = opts.schemaVersion ?? 3;
   const session = await ort.InferenceSession.create(modelBytes);
+  // Fail fast on a schema/checkpoint mismatch instead of dying inside ORT at
+  // the first forward pass ("Got invalid dimensions for input: hand_x,
+  // index 1 Got: 23 Expected: 44"; killed a verify in 48s on Dec 21, 2026).
+  // The graph's own input metadata declares the hand_x width the checkpoint
+  // was trained with; compare it to the width this packing schema produces
+  // and name the fix. Skips when the runtime exposes no metadata or the
+  // declared dim is dynamic, so nothing gets stricter than before.
+  const declaredNames = session.inputNames;
+  const declaredMeta = session.inputMetadata;
+  if (declaredNames && declaredMeta) {
+    const handIdx = declaredNames.indexOf("hand_x");
+    // onnxruntime-node reports declared dims as `shape` (with "" for dynamic
+    // entries); onnxruntime-web and the types surface `dims`. Accept both.
+    const dims = handIdx >= 0 ? declaredMeta[handIdx]?.dims ?? declaredMeta[handIdx]?.shape : undefined;
+    const last = dims && dims.length >= 2 ? dims[dims.length - 1] : undefined;
+    const want = last === undefined ? NaN : typeof last === "number" ? last : typeof last === "bigint" ? Number(last) : /^\d+$/.test(last) ? Number(last) : NaN;
+    if (Number.isFinite(want) && want > 0) {
+      const got = cardFeatures({} as BridgeCard, schemaVersion).length;
+      if (want !== got) {
+        throw new Error(
+          `schema mismatch: forge_pointer.onnx expects hand_x width ${want} (the schema it was trained at) but packing schema ${schemaVersion} produces ${got}; re-run with the checkpoint's training schema (decision-agreement --schema, ladder --a_schema/--b_schema)`,
+        );
+      }
+    }
+  }
   /** One forward pass for one decision (manamind `ForgePointerNet.act`). */
   const run = async (decision: ForgeDecision): Promise<ForgePointerOutput> => {
     const packed = packDecision(decision, schemaVersion);
