@@ -33,9 +33,7 @@ function fakeOrt(
     inputMetadata: names.map((name) => ({
       name,
       dims:
-        name === "hand_x" && handXWidth !== undefined
-          ? [-1, handXWidth]
-          : [],
+        name === "hand_x" && handXWidth !== undefined ? [-1, handXWidth] : [],
     })),
     run: async () => ({
       value: { data: [0], dims: [1] },
@@ -75,9 +73,13 @@ describe("createForgePointerModel schema guard", () => {
   });
 
   it("accepts a matching 23-wide checkpoint at schema 3 and evaluates", async () => {
-    const model = await createForgePointerModel(fakeOrt(23), new Uint8Array([0]), {
-      schemaVersion: 3,
-    });
+    const model = await createForgePointerModel(
+      fakeOrt(23),
+      new Uint8Array([0]),
+      {
+        schemaVersion: 3,
+      },
+    );
     const out = await model.evaluate(PASS);
     expect(out.value).toBe(0);
     expect(out.priority).toEqual([0.5]);
@@ -97,6 +99,22 @@ describe("createForgePointerModel schema guard", () => {
         schemaVersion: 5,
       }),
     ).resolves.toBeTruthy();
+  });
+
+  it("accepts a matching 47-wide checkpoint at schema 6", async () => {
+    await expect(
+      createForgePointerModel(fakeOrt(47), new Uint8Array([0]), {
+        schemaVersion: 6,
+      }),
+    ).resolves.toBeTruthy();
+  });
+
+  it("rejects a 47-wide checkpoint packed at schema 5", async () => {
+    await expect(
+      createForgePointerModel(fakeOrt(47), new Uint8Array([0]), {
+        schemaVersion: 5,
+      }),
+    ).rejects.toThrow(/expects hand_x width 47/);
   });
 
   it("skips the guard when the declared dim is dynamic", async () => {
