@@ -74,9 +74,14 @@ export const KEYWORDS = [
 export const CARD_FEATURES_V3 = TYPE_WORDS.length + 5 + PIPS.length + 1;
 /** Per-card width at schema v4 (feat1: keyword, damage and counter slots). */
 export const CARD_FEATURES_V4 = CARD_FEATURES_V3 + KEYWORDS.length + 3;
-/** Per-card width at the current schema: v4 plus the combat-assignment
- * slots (attacking, blocking, blocker count). */
-export const CARD_FEATURES = CARD_FEATURES_V4 + 3;
+/** Per-card width at schema v5 (combat: attacking, blocking, blocker
+ * count). */
+export const CARD_FEATURES_V5 = CARD_FEATURES_V4 + 3;
+/** Per-card width at the current schema: v5 plus the net-body slots
+ * (effective power/toughness and the persistent-counter slot). */
+export const CARD_FEATURES_V6 = CARD_FEATURES_V5 + 3;
+/** Per-card width at schema v5. */
+export const CARD_FEATURES = CARD_FEATURES_V5;
 /** Global width at schema v3. */
 export const GLOBAL_FEATURES_V3 =
   10 + PHASES.length + 1 + DECISION_TYPES.length;
@@ -134,6 +139,9 @@ export type BridgeCard = Partial<ViewCard> & {
   blk?: boolean;
   /** How many attackers the card is blocking, schema v5. */
   blockcnt?: number;
+  /** Quest and other persistent counter count, schema v6; the bridge
+   * does not emit it yet. */
+  cnt?: number;
 };
 
 /** A priority option: the card plus whether it is a land play or a spell. */
@@ -270,6 +278,19 @@ export function cardFeatures(
     card.blk ? 1 : 0,
     Math.min(Number(card.blockcnt ?? 0), 5) / 5,
   );
+  if (schemaVersion < 6) return feats;
+  // Schema v6 (net body): effective power/toughness, printed stats plus
+  // the raw +-1/+1 counter delta (not the capped v4 slots), and one slot
+  // for quest and other persistent counters ("cnt"; the bridge does not
+  // emit it yet, so it packs 0 until it does). Decisions recorded before
+  // v6 lack the counter keys, so the delta is 0 and the net body reduces
+  // to the printed stats.
+  const delta = Number(card.p1p1 ?? 0) - Number(card.m1m1 ?? 0);
+  feats.push(
+    Math.min(Math.max(Number(card.power ?? 0) + delta, 0), 15) / 10,
+    Math.min(Math.max(Number(card.toughness ?? 0) + delta, 0), 15) / 10,
+    Math.min(Number(card.cnt ?? 0), 5) / 5,
+  );
   return feats;
 }
 
@@ -369,11 +390,13 @@ function cards(
   schemaVersion: number,
 ): [PackedInput, PackedInput, PackedInput] {
   const width =
-    schemaVersion >= 5
-      ? CARD_FEATURES
-      : schemaVersion >= 4
-        ? CARD_FEATURES_V4
-        : CARD_FEATURES_V3;
+    schemaVersion >= 6
+      ? CARD_FEATURES_V6
+      : schemaVersion >= 5
+        ? CARD_FEATURES_V5
+        : schemaVersion >= 4
+          ? CARD_FEATURES_V4
+          : CARD_FEATURES_V3;
   if (list.length === 0) {
     return [
       f32(new Array(width).fill(0), [1, width]),

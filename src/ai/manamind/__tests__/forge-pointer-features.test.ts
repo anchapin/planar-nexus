@@ -21,6 +21,8 @@ import {
   CARD_FEATURES,
   CARD_FEATURES_V3,
   CARD_FEATURES_V4,
+  CARD_FEATURES_V5,
+  CARD_FEATURES_V6,
   deckBucket,
   FORGE_POINTER_INPUTS,
   FORGE_POINTER_SCHEMA_VERSION,
@@ -135,6 +137,78 @@ describe("forge pointer features", () => {
       4,
     );
     expect(legacy.bf_x.dims).toEqual([2, CARD_FEATURES_V4]);
+  });
+
+  it("encodes v6 net-body slots after combat", () => {
+    // Mossborn Hydra: 0/0 printed body with three +1/+1 counters encodes
+    // the 3/3 effective body the v3 layout could not see.
+    const hydra = {
+      t: "priority",
+      options: [
+        {
+          card: {
+            name: "Mossborn Hydra",
+            type: "Creature",
+            power: 0,
+            toughness: 0,
+            p1p1: 3,
+          },
+        },
+      ],
+    } as unknown as ForgeDecision;
+    const packed = packDecision(hydra, 6);
+    const pri = Array.from(packed.pri_x.data, Number);
+    // Net power/toughness sit at offsets 44-46 after combat, then the
+    // persistent-counter slot (cnt; the bridge does not emit it yet).
+    expect(packed.pri_x.dims).toEqual([1, CARD_FEATURES_V6]);
+    expect(pri[44]).toBeCloseTo(0.3, 6);
+    expect(pri[45]).toBeCloseTo(0.3, 6);
+    expect(pri[46]).toBe(0);
+    // The raw counter delta drives the net body, not the capped v4
+    // slots; -1/-1 counters clamp the net body at zero.
+    const boosted = packDecision(
+      {
+        t: "priority",
+        options: [
+          {
+            card: {
+              name: "Big",
+              type: "Creature",
+              power: 2,
+              toughness: 2,
+              p1p1: 9,
+            },
+          },
+        ],
+      } as unknown as ForgeDecision,
+      6,
+    );
+    const boostedSlots = Array.from(boosted.pri_x.data, Number).slice(44, 47);
+    expect(boostedSlots[0]).toBeCloseTo(1.1, 6);
+    expect(boostedSlots[1]).toBeCloseTo(1.1, 6);
+    expect(boostedSlots[2]).toBe(0);
+    const shrunk = packDecision(
+      {
+        t: "priority",
+        options: [
+          {
+            card: {
+              name: "Sad",
+              type: "Creature",
+              power: 1,
+              toughness: 3,
+              m1m1: 5,
+            },
+          },
+        ],
+      } as unknown as ForgeDecision,
+      6,
+    );
+    const shrunkSlots = Array.from(shrunk.pri_x.data, Number).slice(44, 47);
+    expect(shrunkSlots).toEqual([0, 0, 0]);
+    // Schema 5 packs the same decisions without the net-body slots.
+    const v5 = packDecision(hydra, 5);
+    expect(v5.pri_x.dims).toEqual([1, CARD_FEATURES_V5]);
   });
 
   it("flattens a missing history to zeros at the v3 width", () => {
