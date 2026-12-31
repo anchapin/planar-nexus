@@ -41,7 +41,7 @@ Source of truth: `npx jest --listTests | wc -l` for the suite count, and `npm te
 <!-- TEST_COUNT:START -->
 
 **Test suites:** 901
-**Test cases:** 15375 (15370 passed + 5 skipped)
+**Test cases:** 15378 (15373 passed + 5 skipped)
 **Snapshots:** 3
 <!-- TEST_COUNT:END -->
 
